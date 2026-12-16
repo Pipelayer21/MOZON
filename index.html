@@ -4,1288 +4,2496 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mozon — маркетплейс невероятных вещей за морковки</title>
-<!-- Подключение Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Шрифт Inter -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-theme: {
-extend: {
-fontFamily: {
-sans: ['Inter', 'sans-serif'],
-},
-colors: {
-mozon: {
-blue: '#005BFF',
-blueDark: '#004ED6',
-blueLight: '#E5EFFF',
-pink: '#F91155',
-pinkDark: '#D90B47',
-carrot: '#FF6B00',
-carrotBg: '#FFF3E6',
-bg: '#F2F5F9',
-dark: '#001A34',
-gray: '#707F8D'
-}
-}
-}
-}
-}
-</script>
 <style>
-/* Плавная прокрутка и кастомный скроллбар /
+/* Базовый сброс и переменные фирменного стиля Mozon / Ozon */
+:root {
+--mozon-blue: #005BFF;
+--mozon-blue-dark: #0047CC;
+--mozon-blue-light: #E6F0FF;
+--mozon-pink: #F91155;
+--mozon-pink-dark: #D60A46;
+--mozon-carrot: #FF6B00;
+--mozon-carrot-bg: #FFF2E6;
+--mozon-bg: #F2F5F9;
+--mozon-surface: #FFFFFF;
+--mozon-dark: #001A34;
+--mozon-gray: #707F8D;
+--mozon-border: #E2E8F0;
+--mozon-green: #10B981;
+--radius-sm: 8px;
+--radius-md: 12px;
+--radius-lg: 16px;
+--radius-xl: 24px;
+--shadow-sm: 0 2px 8px rgba(0, 26, 52, 0.06);
+--shadow-md: 0 8px 24px rgba(0, 26, 52, 0.10);
+--shadow-lg: 0 16px 40px rgba(0, 26, 52, 0.18);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
 html {
 scroll-behavior: smooth;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background-color: var(--mozon-bg);
+color: var(--mozon-dark);
+line-height: 1.45;
 }
-::-webkit-scrollbar {
-width: 8px;
-height: 8px;
+
+body {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+overflow-x: hidden;
 }
-::-webkit-scrollbar-track {
-background: #F2F5F9;
+
+button, input, select {
+font-family: inherit;
 }
-::-webkit-scrollbar-thumb {
-background: #CBD5E1;
-border-radius: 9999px;
+
+button {
+cursor: pointer;
+border: none;
+background: none;
 }
-::-webkit-scrollbar-thumb:hover {
-background: #94A3B8;
+
+.container {
+width: 100%;
+max-width: 1320px;
+margin: 0 auto;
+padding: 0 16px;
 }
-/ Скрытие скроллбара для горизонтальных фильтров на мобильных */
-.no-scrollbar::-webkit-scrollbar {
-display: none;
+
+.hidden {
+display: none !important;
 }
-.no-scrollbar {
--ms-overflow-style: none;
+
+/* Верхняя сервисная панель */
+.top-bar {
+background: var(--mozon-surface);
+border-bottom: 1px solid var(--mozon-border);
+font-size: 12px;
+color: var(--mozon-gray);
+}
+
+.top-bar-inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 6px 16px;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.top-bar-left, .top-bar-right {
+display: flex;
+align-items: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.location-pill {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+color: var(--mozon-dark);
+font-weight: 600;
+}
+
+.carrot-rate-pill {
+background: var(--mozon-carrot-bg);
+color: var(--mozon-carrot);
+font-weight: 700;
+padding: 2px 10px;
+border-radius: 999px;
+}
+
+.top-link {
+color: var(--mozon-gray);
+font-weight: 500;
+transition: color 0.15s;
+}
+
+.top-link:hover {
+color: var(--mozon-blue);
+}
+
+/* Главная шапка (Sticky) */
+.main-header {
+background: var(--mozon-surface);
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: var(--shadow-sm);
+}
+
+.header-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+padding: 12px 16px;
+}
+
+.brand-group {
+display: flex;
+align-items: center;
+gap: 12px;
+shrink: 0;
+}
+
+.logo-btn {
+background: var(--mozon-blue);
+color: #FFFFFF;
+font-weight: 900;
+font-size: 26px;
+letter-spacing: -0.5px;
+padding: 4px 14px;
+border-radius: 14px;
+transition: background 0.15s, transform 0.1s;
+display: inline-flex;
+align-items: center;
+}
+
+.logo-btn:hover {
+background: var(--mozon-blue-dark);
+}
+
+.logo-btn:active {
+transform: scale(0.97);
+}
+
+.catalog-btn {
+background: var(--mozon-blue);
+color: #FFFFFF;
+font-weight: 700;
+font-size: 14px;
+padding: 10px 16px;
+border-radius: var(--radius-md);
+display: inline-flex;
+align-items: center;
+gap: 8px;
+transition: background 0.15s, transform 0.1s;
+}
+
+.catalog-btn:hover {
+background: var(--mozon-blue-dark);
+}
+
+.catalog-btn.active {
+background: var(--mozon-dark);
+}
+
+/* Строка поиска */
+.search-box {
+flex: 1;
+display: flex;
+align-items: center;
+background: var(--mozon-blue);
+padding: 2px;
+border-radius: var(--radius-md);
+min-width: 180px;
+}
+
+.search-input-wrap {
+flex: 1;
+display: flex;
+align-items: center;
+background: #FFFFFF;
+border-radius: 10px;
+padding-right: 6px;
+}
+
+.search-input {
+width: 100%;
+border: none;
+outline: none;
+padding: 9px 12px;
+font-size: 14px;
+color: var(--mozon-dark);
+border-radius: 10px;
+background: transparent;
+}
+
+.clear-search-btn {
+color: var(--mozon-gray);
+font-size: 14px;
+padding: 4px 8px;
+border-radius: 6px;
+}
+
+.clear-search-btn:hover {
+background: var(--mozon-bg);
+color: var(--mozon-dark);
+}
+
+.search-submit-btn {
+background: var(--mozon-blue);
+color: #FFFFFF;
+padding: 8px 16px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+}
+
+.search-submit-btn:hover {
+background: var(--mozon-blue-dark);
+}
+
+/* Кнопки действий в шапке */
+.header-actions {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.balance-widget {
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+background: var(--mozon-carrot-bg);
+border: 1px solid #FFD8B8;
+padding: 5px 12px;
+border-radius: var(--radius-md);
+transition: transform 0.1s, background 0.15s;
+}
+
+.balance-widget:hover {
+background: #FFE6CC;
+}
+
+.balance-label {
+font-size: 10px;
+font-weight: 600;
+color: #B24700;
+}
+
+.balance-value {
+font-size: 14px;
+font-weight: 900;
+color: var(--mozon-carrot);
+}
+
+.action-icon-btn {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 6px 10px;
+border-radius: var(--radius-md);
+color: var(--mozon-dark);
+transition: background 0.15s, color 0.15s;
+min-width: 58px;
+}
+
+.action-icon-btn:hover {
+background: var(--mozon-bg);
+color: var(--mozon-blue);
+}
+
+.action-icon-btn.active-tab {
+background: var(--mozon-blue-light);
+color: var(--mozon-blue);
+}
+
+.action-icon-btn span {
+font-size: 11px;
+font-weight: 600;
+margin-top: 2px;
+}
+
+.badge-counter {
+position: absolute;
+top: 2px;
+right: 8px;
+background: var(--mozon-pink);
+color: #FFFFFF;
+font-size: 11px;
+font-weight: 800;
+min-width: 18px;
+height: 18px;
+padding: 0 5px;
+border-radius: 999px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* Панель навигации по разделам под шапкой */
+.subnav-bar {
+border-top: 1px solid #F1F5F9;
+background: #FFFFFF;
+}
+
+.subnav-scroll {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 8px 16px;
+overflow-x: auto;
 scrollbar-width: none;
 }
-@keyframes floatSlow {
-0%, 100% { transform: translateY(0px); }
-50% { transform: translateY(-6px); }
+
+.subnav-scroll::-webkit-scrollbar {
+display: none;
 }
-.animate-float {
-animation: floatSlow 4s ease-in-out infinite;
+
+.nav-tab {
+white-space: nowrap;
+padding: 6px 14px;
+border-radius: 999px;
+font-size: 13px;
+font-weight: 600;
+color: var(--mozon-dark);
+background: transparent;
+transition: all 0.15s;
+}
+
+.nav-tab:hover {
+background: var(--mozon-bg);
+color: var(--mozon-blue);
+}
+
+.nav-tab.active {
+background: var(--mozon-blue);
+color: #FFFFFF;
+}
+
+.nav-tab.sale-tab {
+color: var(--mozon-pink);
+font-weight: 700;
+}
+
+.nav-tab.sale-tab.active {
+background: var(--mozon-pink);
+color: #FFFFFF;
+}
+
+/* Выпадающее меню "Каталог" */
+.catalog-drawer {
+background: #FFFFFF;
+border-bottom: 1px solid var(--mozon-border);
+box-shadow: var(--shadow-md);
+padding: 20px 0;
+}
+
+.catalog-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+gap: 12px;
+}
+
+.catalog-card-item {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 14px;
+border-radius: var(--radius-lg);
+background: var(--mozon-bg);
+text-align: left;
+transition: all 0.15s;
+border: 1px solid transparent;
+}
+
+.catalog-card-item:hover {
+background: var(--mozon-blue-light);
+border-color: rgba(0, 91, 255, 0.25);
+transform: translateY(-2px);
+}
+
+.catalog-card-emoji {
+font-size: 24px;
+margin-bottom: 6px;
+}
+
+.catalog-card-title {
+font-size: 14px;
+font-weight: 700;
+color: var(--mozon-dark);
+}
+
+.catalog-card-sub {
+font-size: 12px;
+color: var(--mozon-gray);
+margin-top: 2px;
+}
+
+/* Основной контейнер */
+.main-content {
+flex: 1;
+padding: 20px 0 40px;
+}
+
+/* Промо-баннер */
+.promo-banner {
+background: linear-gradient(120deg, #005BFF 0%, #3B82F6 55%, #F91155 100%);
+border-radius: var(--radius-xl);
+padding: 28px 32px;
+color: #FFFFFF;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 24px;
+margin-bottom: 24px;
+box-shadow: var(--shadow-md);
+position: relative;
+overflow: hidden;
+}
+
+.promo-content {
+max-width: 640px;
+z-index: 2;
+}
+
+.promo-tag {
+display: inline-block;
+background: rgba(255, 255, 255, 0.2);
+padding: 4px 12px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 700;
+margin-bottom: 10px;
+}
+
+.promo-title {
+font-size: clamp(22px, 3.2vw, 34px);
+font-weight: 900;
+line-height: 1.15;
+margin-bottom: 10px;
+}
+
+.promo-desc {
+font-size: 14px;
+opacity: 0.92;
+margin-bottom: 18px;
+}
+
+.promo-btns {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.btn-white {
+background: #FFFFFF;
+color: var(--mozon-blue);
+font-weight: 700;
+font-size: 14px;
+padding: 10px 20px;
+border-radius: var(--radius-md);
+transition: transform 0.1s, background 0.15s;
+}
+
+.btn-white:hover {
+background: #F8FAFC;
+}
+
+.btn-carrot {
+background: var(--mozon-carrot);
+color: #FFFFFF;
+font-weight: 700;
+font-size: 14px;
+padding: 10px 18px;
+border-radius: var(--radius-md);
+transition: transform 0.1s, background 0.15s;
+}
+
+.btn-carrot:hover {
+background: #E66000;
+}
+
+.promo-visual {
+font-size: 64px;
+display: flex;
+align-items: center;
+gap: 12px;
+user-select: none;
+}
+
+/* Панель инструментов над сеткой товаров */
+.toolbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 18px;
+}
+
+.section-heading {
+font-size: 22px;
+font-weight: 800;
+color: var(--mozon-dark);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.count-pill {
+font-size: 13px;
+font-weight: 700;
+color: var(--mozon-gray);
+background: #FFFFFF;
+padding: 3px 10px;
+border-radius: 999px;
+border: 1px solid var(--mozon-border);
+}
+
+.toolbar-controls {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.sort-select {
+background: #FFFFFF;
+border: 1px solid var(--mozon-border);
+color: var(--mozon-dark);
+font-size: 13px;
+font-weight: 600;
+padding: 8px 14px;
+border-radius: var(--radius-md);
+outline: none;
+cursor: pointer;
+}
+
+.reset-filter-btn {
+background: #FFFFFF;
+border: 1px solid var(--mozon-border);
+color: var(--mozon-pink);
+font-size: 13px;
+font-weight: 700;
+padding: 8px 14px;
+border-radius: var(--radius-md);
+}
+
+.reset-filter-btn:hover {
+background: #FFF1F5;
+}
+
+/* Сетка 10 карточек товаров */
+.products-grid {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 16px;
+}
+
+@media (max-width: 1200px) {
+.products-grid {
+grid-template-columns: repeat(4, 1fr);
+}
+}
+
+@media (max-width: 920px) {
+.products-grid {
+grid-template-columns: repeat(3, 1fr);
+}
+.promo-visual {
+display: none;
+}
+}
+
+@media (max-width: 640px) {
+.products-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+}
+.header-top {
+flex-wrap: wrap;
+}
+.search-box {
+order: 3;
+width: 100%;
+flex-basis: 100%;
+}
+.action-icon-btn span {
+display: none;
+}
+.action-icon-btn {
+min-width: 42px;
+padding: 6px;
+}
+}
+
+/* Карточка товара */
+.product-card {
+background: #FFFFFF;
+border-radius: var(--radius-lg);
+padding: 12px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+box-shadow: var(--shadow-sm);
+border: 1px solid transparent;
+transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+position: relative;
+}
+
+.product-card:hover {
+transform: translateY(-4px);
+box-shadow: var(--shadow-md);
+border-color: rgba(0, 91, 255, 0.25);
+}
+
+.card-clickable-area {
+cursor: pointer;
+display: flex;
+flex-direction: column;
+flex: 1;
+}
+
+.card-art-box {
+width: 100%;
+aspect-ratio: 1 / 1;
+border-radius: var(--radius-md);
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+margin-bottom: 10px;
+}
+
+.card-art-box svg {
+width: 72%;
+height: 72%;
+transition: transform 0.25s ease;
+}
+
+.product-card:hover .card-art-box svg {
+transform: scale(1.08);
+}
+
+.card-badge-top {
+position: absolute;
+top: 8px;
+left: 8px;
+background: rgba(0, 26, 52, 0.78);
+color: #FFFFFF;
+font-size: 10px;
+font-weight: 700;
+padding: 3px 8px;
+border-radius: 6px;
+text-transform: uppercase;
+letter-spacing: 0.3px;
+}
+
+.card-discount-badge {
+position: absolute;
+bottom: 8px;
+left: 8px;
+background: var(--mozon-pink);
+color: #FFFFFF;
+font-size: 12px;
+font-weight: 800;
+padding: 2px 8px;
+border-radius: 8px;
+}
+
+.fav-btn {
+position: absolute;
+top: 18px;
+right: 18px;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.92);
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+z-index: 5;
+transition: transform 0.12s;
+}
+
+.fav-btn:hover {
+transform: scale(1.1);
+background: #FFFFFF;
+}
+
+.price-row {
+display: flex;
+align-items: baseline;
+gap: 8px;
+margin-bottom: 4px;
+flex-wrap: wrap;
+}
+
+.price-current {
+font-size: 19px;
+font-weight: 900;
+color: var(--mozon-carrot);
+}
+
+.price-old {
+font-size: 12px;
+color: #94A3B8;
+text-decoration: line-through;
+font-weight: 500;
+}
+
+.card-title {
+font-size: 14px;
+font-weight: 600;
+color: var(--mozon-dark);
+line-height: 1.35;
+margin-bottom: 8px;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+min-height: 38px;
+}
+
+.product-card:hover .card-title {
+color: var(--mozon-blue);
+}
+
+.rating-row {
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 12px;
+color: var(--mozon-gray);
+margin-bottom: 12px;
+}
+
+.star-score {
+color: var(--mozon-dark);
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 3px;
+}
+
+.add-cart-btn {
+width: 100%;
+background: var(--mozon-blue);
+color: #FFFFFF;
+font-weight: 700;
+font-size: 13px;
+padding: 10px 12px;
+border-radius: var(--radius-md);
+transition: background 0.15s;
+}
+
+.add-cart-btn:hover {
+background: var(--mozon-blue-dark);
+}
+
+.qty-stepper {
+display: flex;
+align-items: center;
+justify-content: space-between;
+background: var(--mozon-blue-light);
+border-radius: var(--radius-md);
+padding: 4px;
+}
+
+.qty-btn {
+width: 30px;
+height: 30px;
+border-radius: 8px;
+background: #FFFFFF;
+color: var(--mozon-blue);
+font-weight: 900;
+font-size: 16px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.qty-btn.plus {
+background: var(--mozon-blue);
+color: #FFFFFF;
+}
+
+.qty-label {
+font-size: 12px;
+font-weight: 800;
+color: var(--mozon-blue);
+cursor: pointer;
+}
+
+.delivery-note {
+font-size: 11px;
+color: var(--mozon-gray);
+text-align: center;
+margin-top: 6px;
+}
+
+/* Градиенты карточек */
+.grad-1 { background: linear-gradient(135deg, #0F172A, #1E3A8A); }
+.grad-2 { background: linear-gradient(135deg, #F59E0B, #F43F5E); }
+.grad-3 { background: linear-gradient(135deg, #2563EB, #7C3AED); }
+.grad-4 { background: linear-gradient(135deg, #10B981, #0284C7); }
+.grad-5 { background: linear-gradient(135deg, #0D9488, #1E293B); }
+.grad-6 { background: linear-gradient(135deg, #9333EA, #EC4899); }
+.grad-7 { background: linear-gradient(135deg, #38BDF8, #6366F1); }
+.grad-8 { background: linear-gradient(135deg, #EA580C, #E11D48); }
+.grad-9 { background: linear-gradient(135deg, #475569, #0F172A); }
+.grad-10 { background: linear-gradient(135deg, #D97706, #B45309); }
+
+/* СТРАНИЦА ТОВАРА (Product Detail View) */
+.product-detail-wrapper {
+background: #FFFFFF;
+border-radius: var(--radius-xl);
+padding: 24px;
+box-shadow: var(--shadow-sm);
+}
+
+.detail-topbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 20px;
+padding-bottom: 16px;
+border-bottom: 1px solid var(--mozon-border);
+}
+
+.back-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: var(--mozon-bg);
+color: var(--mozon-blue);
+font-weight: 700;
+font-size: 14px;
+padding: 10px 16px;
+border-radius: var(--radius-md);
+transition: background 0.15s;
+}
+
+.back-btn:hover {
+background: var(--mozon-blue-light);
+}
+
+.detail-grid {
+display: grid;
+grid-template-columns: 1.1fr 1.2fr 0.9fr;
+gap: 28px;
+align-items: start;
+}
+
+@media (max-width: 1024px) {
+.detail-grid {
+grid-template-columns: 1fr 1fr;
+}
+.detail-buy-col {
+grid-column: 1 / -1;
+}
+}
+
+@media (max-width: 680px) {
+.detail-grid {
+grid-template-columns: 1fr;
+}
+.product-detail-wrapper {
+padding: 16px;
+}
+}
+
+.detail-art-card {
+aspect-ratio: 1 / 1;
+border-radius: var(--radius-xl);
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+padding: 24px;
+}
+
+.detail-art-card svg {
+width: 78%;
+height: 78%;
+}
+
+.detail-title {
+font-size: clamp(20px, 2.5vw, 28px);
+font-weight: 900;
+color: var(--mozon-dark);
+line-height: 1.2;
+margin-bottom: 12px;
+}
+
+.detail-meta {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+font-size: 13px;
+color: var(--mozon-gray);
+margin-bottom: 18px;
+}
+
+.detail-desc {
+font-size: 15px;
+color: #334155;
+line-height: 1.6;
+margin-bottom: 22px;
+}
+
+.specs-title {
+font-size: 15px;
+font-weight: 800;
+margin-bottom: 10px;
+color: var(--mozon-dark);
+}
+
+.spec-row {
+display: flex;
+justify-content: space-between;
+gap: 12px;
+padding: 8px 0;
+border-bottom: 1px dashed var(--mozon-border);
+font-size: 13px;
+}
+
+.spec-key {
+color: var(--mozon-gray);
+}
+
+.spec-val {
+font-weight: 600;
+color: var(--mozon-dark);
+text-align: right;
+}
+
+.buy-box {
+background: var(--mozon-bg);
+border: 1px solid var(--mozon-border);
+border-radius: var(--radius-xl);
+padding: 20px;
+}
+
+.buy-price-tag {
+display: inline-block;
+background: var(--mozon-carrot-bg);
+color: var(--mozon-carrot);
+font-size: 12px;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.buy-price-main {
+font-size: 32px;
+font-weight: 900;
+color: var(--mozon-carrot);
+line-height: 1.1;
+}
+
+.buy-price-old {
+font-size: 14px;
+color: var(--mozon-gray);
+text-decoration: line-through;
+margin-top: 4px;
+margin-bottom: 18px;
+}
+
+.detail-qty-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+background: #FFFFFF;
+border: 1px solid var(--mozon-border);
+border-radius: var(--radius-md);
+padding: 6px 12px;
+margin-bottom: 12px;
+}
+
+.btn-primary-lg {
+width: 100%;
+background: var(--mozon-blue);
+color: #FFFFFF;
+font-weight: 800;
+font-size: 15px;
+padding: 14px;
+border-radius: var(--radius-md);
+margin-bottom: 10px;
+transition: background 0.15s;
+}
+
+.btn-primary-lg:hover {
+background: var(--mozon-blue-dark);
+}
+
+.btn-secondary-lg {
+width: 100%;
+background: var(--mozon-blue-light);
+color: var(--mozon-blue);
+font-weight: 800;
+font-size: 14px;
+padding: 12px;
+border-radius: var(--radius-md);
+transition: background 0.15s;
+}
+
+.btn-secondary-lg:hover {
+background: #D6E6FF;
+}
+
+.reviews-section {
+margin-top: 32px;
+padding-top: 24px;
+border-top: 1px solid var(--mozon-border);
+}
+
+.reviews-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 16px;
+margin-top: 14px;
+}
+
+.review-card {
+background: var(--mozon-bg);
+border-radius: var(--radius-lg);
+padding: 16px;
+}
+
+/* Раздел Сертификаты */
+.certs-banner-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 16px;
+margin-top: 12px;
+}
+
+.cert-card {
+background: #FFFFFF;
+border-radius: var(--radius-xl);
+padding: 22px;
+box-shadow: var(--shadow-sm);
+border: 1px solid var(--mozon-border);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 14px;
+}
+
+/* МОДАЛЬНЫЕ ОКНА И КОРЗИНА */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 26, 52, 0.6);
+z-index: 200;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+}
+
+.drawer-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 26, 52, 0.6);
+z-index: 200;
+display: flex;
+justify-content: flex-end;
+}
+
+.drawer-panel {
+width: 100%;
+max-width: 440px;
+background: #FFFFFF;
+height: 100%;
+display: flex;
+flex-direction: column;
+box-shadow: var(--shadow-lg);
+}
+
+.modal-card {
+background: #FFFFFF;
+border-radius: var(--radius-xl);
+width: 100%;
+max-width: 540px;
+max-height: 85vh;
+display: flex;
+flex-direction: column;
+box-shadow: var(--shadow-lg);
+overflow: hidden;
+}
+
+.panel-header {
+padding: 16px 20px;
+border-bottom: 1px solid var(--mozon-border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.panel-body {
+flex: 1;
+overflow-y: auto;
+padding: 20px;
+}
+
+.panel-footer {
+padding: 16px 20px;
+border-top: 1px solid var(--mozon-border);
+background: var(--mozon-bg);
+}
+
+.cart-item-row {
+display: flex;
+gap: 12px;
+padding: 12px;
+border: 1px solid var(--mozon-border);
+border-radius: var(--radius-lg);
+margin-bottom: 12px;
+background: #FFFFFF;
+}
+
+.cart-thumb {
+width: 68px;
+height: 68px;
+border-radius: var(--radius-md);
+display: flex;
+align-items: center;
+justify-content: center;
+shrink: 0;
+cursor: pointer;
+}
+
+.cart-thumb svg {
+width: 46px;
+height: 46px;
+}
+
+/* Toast уведомления */
+.toast-box {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: var(--mozon-dark);
+color: #FFFFFF;
+padding: 12px 18px;
+border-radius: var(--radius-lg);
+font-size: 14px;
+font-weight: 600;
+box-shadow: var(--shadow-lg);
+z-index: 300;
+display: flex;
+align-items: center;
+gap: 10px;
+transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast-box.hidden-toast {
+opacity: 0;
+transform: translateY(20px);
+pointer-events: none;
+}
+
+/* Футер */
+.site-footer {
+background: #FFFFFF;
+border-top: 1px solid var(--mozon-border);
+padding: 28px 0;
+margin-top: auto;
+font-size: 13px;
+color: var(--mozon-gray);
+}
+
+.footer-inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 16px;
 }
 </style>
 </head>
-<body class="bg-mozon-bg text-mozon-dark font-sans antialiased min-h-screen flex flex-col">
+<body>
 
-<!-- Верхняя мини-панель -->
-<div class="bg-white border-b border-slate-100 text-xs text-mozon-gray hidden sm:block">
-<div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between">
-<div class="flex items-center gap-4">
-<span class="flex items-center gap-1 text-mozon-dark font-medium cursor-pointer hover:text-mozon-blue transition">
-<svg class="w-3.5 h-3.5 text-mozon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-Млечный Путь, Земля (ПВЗ №42)
-</span>
-<span class="bg-mozon-carrotBg text-mozon-carrot font-semibold px-2 py-0.5 rounded-full">
-Курс: 1 Морковка 🥕 = 100% счастья
-</span>
+<!-- Верхняя панель -->
+<div class="top-bar">
+<div class="container top-bar-inner">
+<div class="top-bar-left">
+<span class="location-pill">📍 Млечный Путь, Земля (ПВЗ №42)</span>
+<span class="carrot-rate-pill">Курс: 1 🥕 = 100% счастья</span>
 </div>
-<div class="flex items-center gap-5">
-<button onclick="showToast('Программа «Морковный Кэшбэк»: получайте +50 🥕 за каждый отзыв!')" class="hover:text-mozon-blue transition">Морковный клуб</button>
-<button onclick="showToast('Доставка телепортацией за 0.004 секунды!')" class="hover:text-mozon-blue transition">Пункты телепортации</button>
-<button onclick="showToast('Продавайте свои сны и воспоминания на Mozon Seller!')" class="hover:text-mozon-blue transition">Продавать на Mozon</button>
+<div class="top-bar-right">
+<button type="button" class="top-link" id="topSaleBtn">Морковная распродажа</button>
+<button type="button" class="top-link" id="topCertsBtn">Подарочные сертификаты</button>
+<button type="button" class="top-link" id="topHarvestBtn">+1 000 🥕 бесплатно</button>
 </div>
 </div>
 </div>
 
-<!-- Главная шапка сайта (Sticky) -->
-<header class="bg-white sticky top-0 z-40 shadow-sm">
-<div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-6">
-
-<!-- Логотип и кнопка Каталог -->
-<div class="flex items-center gap-3 md:gap-4">
-<a href="#" onclick="openCatalogView(event)" class="flex items-center gap-1.5 group focus:outline-none">
-<div class="bg-mozon-blue text-white font-black text-2xl md:text-3xl tracking-tight px-3 py-1 rounded-2xl shadow-sm group-hover:bg-mozon-blueDark transition">
-MOZON
-</div>
-</a>
-
-<button onclick="toggleCatalogMenu()" class="bg-mozon-blue hover:bg-mozon-blueDark active:scale-95 text-white font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow-sm">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h10"/></svg>
-<span class="hidden sm:inline">Каталог</span>
+<!-- Главная шапка -->
+<header class="main-header">
+<div class="container header-top">
+<div class="brand-group">
+<button type="button" class="logo-btn" id="logoBtn" title="На главную Mozon">mozon</button>
+<button type="button" class="catalog-btn" id="catalogToggleBtn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="15" y2="18"/></svg>
+<span>Каталог</span>
 </button>
 </div>
 
-<!-- Строка поиска -->
-<div class="order-3 md:order-2 w-full md:flex-1 relative">
-<div class="flex items-center bg-mozon-blue rounded-xl p-0.5 shadow-sm focus-within:ring-4 focus-within:ring-mozon-blue/20 transition">
-<input
-type="text"
-id="searchInput"
-oninput="handleSearch(this.value)"
-placeholder="Искать на Mozon: участок на Луне, плащ, солнце..."
-class="w-full bg-white text-mozon-dark placeholder-slate-400 text-sm md:text-base px-4 py-2 rounded-l-[10px] focus:outline-none"
->
-<button id="clearSearchBtn" onclick="clearSearch()" class="hidden bg-white text-slate-400 hover:text-slate-600 px-2 py-2">
-✕
+<div class="search-box">
+<div class="search-input-wrap">
+<input type="text" id="searchInput" class="search-input" placeholder="Искать на Mozon: участок на Луне, воздух 1998, плащ...">
+<button type="button" id="clearSearchBtn" class="clear-search-btn hidden" title="Очистить поиск">✕</button>
+</div>
+<button type="button" id="searchSubmitBtn" class="search-submit-btn" title="Найти">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
 </button>
-<button onclick="focusSearch()" class="bg-mozon-blue hover:bg-mozon-blueDark text-white px-5 py-2 rounded-r-[10px] flex items-center justify-center transition">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+</div>
+
+<div class="header-actions">
+<button type="button" class="balance-widget" id="balanceHarvestBtn" title="Нажмите, чтобы собрать +1 000 морковок">
+<span class="balance-label">Баланс (+1000 🥕)</span>
+<span class="balance-value" id="balanceDisplay">15 000 🥕</span>
+</button>
+
+<button type="button" class="action-icon-btn" id="ordersHeaderBtn">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><polyline points="3.3 8 12 13 20.7 8"/><line x1="12" y1="21" x2="12" y2="13"/></svg>
+<span>Заказы</span>
+<div class="badge-counter" id="ordersBadge">1</div>
+</button>
+
+<button type="button" class="action-icon-btn" id="favoritesHeaderBtn">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+<span>Избранное</span>
+<div class="badge-counter" id="favoritesBadge">2</div>
+</button>
+
+<button type="button" class="action-icon-btn" id="cartHeaderBtn">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a2 2 0 002 1.6h8.8a2 2 0 001.9-1.4L22 7H6"/></svg>
+<span>Корзина</span>
+<div class="badge-counter" id="cartBadge">1</div>
 </button>
 </div>
 </div>
 
-<!-- Иконки действий -->
-<div class="order-2 md:order-3 flex items-center gap-1 sm:gap-3">
-<!-- Баланс морковок -->
-<button onclick="addFreeCarrots()" title="Нажмите, чтобы пополнить запас морковок!" class="hidden lg:flex flex-col items-center justify-center px-3 py-1 rounded-xl bg-mozon-carrotBg hover:bg-orange-100 border border-orange-200 transition group">
-<span class="text-[11px] font-medium text-orange-700">Ваш баланс</span>
-<span class="text-sm font-extrabold text-mozon-carrot flex items-center gap-1">
-<span id="userBalanceDisplay">12 500</span> 🥕
-</span>
-</button>
+<!-- Горизонтальная навигация по разделам -->
+<nav class="subnav-bar" aria-label="Разделы маркетплейса">
+<div class="container subnav-scroll" id="subnavTabs">
+<button type="button" class="nav-tab active" data-section="all">Все товары</button>
+<button type="button" class="nav-tab" data-section="Космос и время">Космос и время</button>
+<button type="button" class="nav-tab" data-section="Атмосфера и память">Атмосфера и память</button>
+<button type="button" class="nav-tab" data-section="Суперспособности">Суперспособности</button>
+<button type="button" class="nav-tab" data-section="Артефакты">Артефакты</button>
+<button type="button" class="nav-tab" data-section="fresh">Mozon Fresh</button>
+<button type="button" class="nav-tab sale-tab" data-section="sale">Распродажа 🥕</button>
+<button type="button" class="nav-tab" data-section="certs">Сертификаты</button>
+</div>
+</nav>
 
-<!-- Профиль -->
-<button onclick="showToast('Вы вошли как Повелитель Времени (ID: 007-OZ)')" class="flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-100 text-mozon-dark transition">
-<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-<span class="text-[11px] font-medium mt-0.5 hidden sm:block">Профиль</span>
+<!-- Выпадающий каталог категорий -->
+<div class="catalog-drawer hidden" id="catalogDrawer">
+<div class="container">
+<div class="catalog-grid">
+<button type="button" class="catalog-card-item" data-drawer-section="all">
+<span class="catalog-card-emoji">🌌</span>
+<span class="catalog-card-title">Все товары (10)</span>
+<span class="catalog-card-sub">Полная коллекция чудес Mozon</span>
 </button>
-
-<!-- Заказы -->
-<button onclick="showToast('Все ваши заказы уже доставлены в прошлое или будущее!')" class="flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-100 text-mozon-dark transition">
-<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-<span class="text-[11px] font-medium mt-0.5 hidden sm:block">Заказы</span>
+<button type="button" class="catalog-card-item" data-drawer-section="Космос и время">
+<span class="catalog-card-emoji">🌙</span>
+<span class="catalog-card-title">Космос и время</span>
+<span class="catalog-card-sub">Участки на Луне и понедельники</span>
 </button>
-
-<!-- Избранное -->
-<button onclick="toggleFavoritesFilter()" id="favHeaderBtn" class="relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-100 text-mozon-dark transition">
-<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-<span id="favCountBadge" class="hidden absolute top-1 right-1.5 bg-mozon-pink text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-<span class="text-[11px] font-medium mt-0.5 hidden sm:block">Избранное</span>
+<button type="button" class="catalog-card-item" data-drawer-section="Атмосфера и память">
+<span class="catalog-card-emoji">🫙</span>
+<span class="catalog-card-title">Атмосфера и память</span>
+<span class="catalog-card-sub">Воздух 1998, тишина в метро, билеты</span>
 </button>
-
-<!-- Корзина -->
-<button onclick="openCartModal()" class="relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-100 text-mozon-dark transition">
-<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-<span id="cartCountBadge" class="absolute top-1 right-1 bg-mozon-pink text-white text-[11px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-sm">0</span>
-<span class="text-[11px] font-medium mt-0.5 hidden sm:block">Корзина</span>
+<button type="button" class="catalog-card-item" data-drawer-section="Суперспособности">
+<span class="catalog-card-emoji">⏪</span>
+<span class="catalog-card-title">Суперспособности</span>
+<span class="catalog-card-sub">Отмена неловких моментов и правота</span>
 </button>
+<button type="button" class="catalog-card-item" data-drawer-section="Артефакты">
+<span class="catalog-card-emoji">🧥</span>
+<span class="catalog-card-title">Артефакты и магия</span>
+<span class="catalog-card-sub">Плащ для Zoom, роутер и носок</span>
+</button>
+<button type="button" class="catalog-card-item" data-drawer-section="sale">
+<span class="catalog-card-emoji">🔥</span>
+<span class="catalog-card-title">Распродажа 🥕</span>
+<span class="catalog-card-sub">Скидки от 30% в морковках</span>
+</button>
+</div>
 </div>
 </div>
 </header>
 
-<!-- Выпадающее меню каталога (быстрый переход по категориям) -->
-<div id="catalogDropdown" class="hidden bg-white border-b border-slate-200 shadow-lg relative z-30">
-<div class="max-w-7xl mx-auto px-4 py-5 grid grid-cols-2 sm:grid-cols-5 gap-3">
-<button onclick="selectCategory('Все'); toggleCatalogMenu()" class="p-3 rounded-xl bg-slate-50 hover:bg-mozon-blueLight text-left transition">
-<div class="text-xl mb-1">🌌</div>
-<div class="font-bold text-sm">Все товары</div>
-<div class="text-xs text-mozon-gray">10 чудес света</div>
-</button>
-<button onclick="selectCategory('Космос и миры'); toggleCatalogMenu()" class="p-3 rounded-xl bg-slate-50 hover:bg-mozon-blueLight text-left transition">
-<div class="text-xl mb-1">🪐</div>
-<div class="font-bold text-sm">Космос и миры</div>
-<div class="text-xs text-mozon-gray">Участки, билеты, солнца</div>
-</button>
-<button onclick="selectCategory('Эмоции и время'); toggleCatalogMenu()" class="p-3 rounded-xl bg-slate-50 hover:bg-mozon-blueLight text-left transition">
-<div class="text-xl mb-1">⏳</div>
-<div class="font-bold text-sm">Эмоции и время</div>
-<div class="text-xs text-mozon-gray">Капсулы, смех, память</div>
-</button>
-<button onclick="selectCategory('Артефакты'); toggleCatalogMenu()" class="p-3 rounded-xl bg-slate-50 hover:bg-mozon-blueLight text-left transition">
-<div class="text-xl mb-1">🧥</div>
-<div class="font-bold text-sm">Артефакты</div>
-<div class="text-xs text-mozon-gray">Плащи, винил, облака</div>
-</button>
-<button onclick="selectCategory('Суперспособности'); toggleCatalogMenu()" class="p-3 rounded-xl bg-slate-50 hover:bg-mozon-blueLight text-left transition">
-<div class="text-xl mb-1">✨</div>
-<div class="font-bold text-sm">Суперспособности</div>
-<div class="text-xs text-mozon-gray">Отмена неловкости</div>
-</button>
-</div>
-</div>
-
 <!-- ОСНОВНОЙ КОНТЕНТ -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+<main class="main-content">
+<div class="container">
 
-<!-- ВИД 1: ГЛАВНАЯ СТРАНИЦА (КАТАЛОГ) -->
+<!-- ВИД 1: КАТАЛОГ ТОВАРОВ -->
 <div id="catalogView">
-<!-- Промо-баннер в стиле Ozon -->
-<div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#005BFF] via-[#2B75FF] to-[#F91155] text-white p-6 md:p-8 mb-6 shadow-md">
-<div class="relative z-10 max-w-2xl">
-<div class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-<span>🥕</span> Большая Морковная Распродажа
-</div>
-<h1 class="text-2xl sm:text-3xl md:text-4xl font-black leading-tight mb-2">
-Невероятные вещи за морковки!
-</h1>
-<p class="text-sm sm:text-base text-white/90 mb-5 max-w-xl">
-Участок на Луне, вчерашний день в банке или карманное солнце для Питера. Оплачивайте накопленными морковками с мгновенной телепортацией!
+<!-- Промо-баннер -->
+<section class="promo-banner" id="promoBanner">
+<div class="promo-content">
+<div class="promo-tag">🥕 ГЛАВНАЯ РАСПРОДАЖА ВСЕЛЕННОЙ</div>
+<h1 class="promo-title">Невероятные вещи за морковки Ozon</h1>
+<p class="promo-desc">
+Участок на Луне, банка тишины в метро или кнопка отмены неловких моментов. Выбирайте любой из 10 уникальных лотов и оплачивайте морковками с телепортацией за 0 🥕!
 </p>
-<div class="flex flex-wrap items-center gap-3">
-<button onclick="document.getElementById('productsGrid').scrollIntoView({behavior: 'smooth'})" class="bg-white text-mozon-blue hover:bg-slate-100 font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
-Смотреть каталог
-</button>
-<button onclick="addFreeCarrots()" class="bg-mozon-carrot hover:bg-orange-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-1.5">
-<span>+1 000 🥕 бесплатно</span>
-</button>
+<div class="promo-btns">
+<button type="button" class="btn-white" id="bannerExploreBtn">Смотреть все 10 товаров</button>
+<button type="button" class="btn-carrot" id="bannerHarvestBtn">Собрать +1 000 🥕</button>
 </div>
 </div>
-<!-- Декоративные элементы баннера -->
-<div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 items-center gap-4 pointer-events-none select-none">
-<div class="text-7xl animate-float">🥕</div>
-<div class="text-8xl opacity-90">🌙</div>
-<div class="text-6xl animate-float" style="animation-delay: 1.5s;">✨</div>
+<div class="promo-visual" aria-hidden="true">
+<span>🌙</span>
+<span>🥕</span>
+<span>✨</span>
 </div>
-</div>
+</section>
 
-<!-- Панель фильтров и сортировки -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-<!-- Категории (чипсы) -->
-<div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-<!-- Генерируются через JS -->
+<!-- Специальный блок для раздела Сертификаты (показывается только при выборе вкладки Сертификаты) -->
+<section id="certificatesSection" class="hidden" style="margin-bottom: 28px;">
+<h2 class="section-heading" style="margin-bottom: 14px;">🎁 Подарочные морковные сертификаты Mozon</h2>
+<div class="certs-banner-grid">
+<div class="cert-card">
+<div>
+<div style="font-size: 28px; margin-bottom: 8px;">🥕 1 000</div>
+<h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">Сертификат «На маленькое чудо»</h3>
+<p style="font-size: 13px; color: var(--mozon-gray);">Хватит на банку тишины в метро или запасной носок из стиральной машины.</p>
 </div>
+<button type="button" class="add-cart-btn" data-cert-bonus="1000">Активировать бонус +1 000 🥕</button>
+</div>
+<div class="cert-card">
+<div>
+<div style="font-size: 28px; margin-bottom: 8px;">🥕 5 000</div>
+<h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">Сертификат «Лунный дачник»</h3>
+<p style="font-size: 13px; color: var(--mozon-gray);">Покрывает покупку 10 соток в Море Спокойствия и билет в детство.</p>
+</div>
+<button type="button" class="add-cart-btn" data-cert-bonus="5000">Активировать бонус +5 000 🥕</button>
+</div>
+<div class="cert-card">
+<div>
+<div style="font-size: 28px; margin-bottom: 8px;">🥕 10 000</div>
+<h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">Сертификат «Повелитель Реальности»</h3>
+<p style="font-size: 13px; color: var(--mozon-gray);">Максимальный запас морковок для скупки любых артефактов на Mozon.</p>
+</div>
+<button type="button" class="add-cart-btn" data-cert-bonus="10000">Активировать бонус +10 000 🥕</button>
+</div>
+</div>
+</section>
 
-<!-- Сортировка -->
-<div class="flex items-center gap-2 self-start md:self-auto shrink-0">
-<span class="text-xs font-medium text-mozon-gray">Сортировка:</span>
-<select id="sortSelect" onchange="handleSort(this.value)" class="bg-white border border-slate-200 text-mozon-dark text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-mozon-blue cursor-pointer shadow-sm">
+<!-- Панель заголовка и сортировки -->
+<div class="toolbar">
+<h2 class="section-heading">
+<span id="sectionTitleText">Все необычные товары</span>
+<span class="count-pill" id="productsCountPill">10 товаров</span>
+</h2>
+
+<div class="toolbar-controls">
+<button type="button" class="reset-filter-btn hidden" id="resetFiltersBtn">Сбросить фильтры ✕</button>
+<select id="sortSelect" class="sort-select" aria-label="Сортировка товаров">
 <option value="popular">По популярности</option>
-<option value="price_asc">Сначала дешевле 🥕</option>
-<option value="price_desc">Сначала дороже 🥕</option>
+<option value="price-asc">Сначала дешевле 🥕</option>
+<option value="price-desc">Сначала дороже 🥕</option>
 <option value="rating">По высокому рейтингу</option>
 </select>
 </div>
 </div>
 
-<!-- Заголовок результатов поиска / фильтра -->
-<div id="filterStatusBar" class="hidden mb-4 flex items-center justify-between bg-white px-4 py-2.5 rounded-xl border border-slate-200">
-<span id="filterStatusText" class="text-sm font-medium text-mozon-dark"></span>
-<button onclick="resetAllFilters()" class="text-xs font-bold text-mozon-blue hover:underline">Сбросить фильтры</button>
-</div>
+<!-- Сетка карточек -->
+<div class="products-grid" id="productsGrid"></div>
 
-<!-- Сетка товаров (10 карточек) -->
-<div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-<!-- Карточки рендерятся через JS -->
-</div>
-
-<!-- Пустой результат поиска -->
-<div id="emptySearchState" class="hidden bg-white rounded-3xl p-12 text-center my-6 shadow-sm">
-<div class="text-6xl mb-4">🔭</div>
-<h3 class="text-xl font-bold text-mozon-dark mb-2">В этой вселенной такого товара пока нет</h3>
-<p class="text-sm text-mozon-gray mb-6">Попробуйте изменить запрос или заглянуть в соседнее измерение.</p>
-<button onclick="resetAllFilters()" class="bg-mozon-blue text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-mozon-blueDark transition">
-Показать все 10 товаров
-</button>
+<!-- Сообщение, если ничего не найдено -->
+<div id="emptyStateBox" class="hidden" style="background: #fff; border-radius: 24px; padding: 48px 20px; text-align: center; margin-top: 16px;">
+<div style="font-size: 52px; margin-bottom: 12px;">🔭</div>
+<h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">В этом секторе галактики ничего не найдено</h3>
+<p style="font-size: 14px; color: var(--mozon-gray); margin-bottom: 20px;">Попробуйте изменить поисковый запрос или вернуться ко всем товарам.</p>
+<button type="button" class="add-cart-btn" style="max-width: 240px;" id="emptyResetBtn">Показать все 10 товаров</button>
 </div>
 </div>
 
-<!-- ВИД 2: СТРАНИЦА ТОВАРА (ДЕТАЛЬНЫЙ ПРОСМОТР) -->
+<!-- ВИД 2: СТРАНИЦА ТОВАРА (открывается при клике на карточку) -->
 <div id="productDetailView" class="hidden">
-<!-- Навигация назад -->
-<div class="mb-4 flex items-center justify-between">
-<button onclick="openCatalogView()" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-mozon-blue font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm border border-slate-200/80 transition active:scale-95">
-<span>←</span> Назад в каталог
-</button>
-<div id="detailBreadcrumb" class="hidden sm:block text-xs text-mozon-gray">
-Mozon / Каталог / Товар
-</div>
+<div class="product-detail-wrapper" id="productDetailContent"></div>
 </div>
 
-<!-- Контейнер карточки товара -->
-<div id="productDetailContent" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm">
-<!-- Контент рендерится динамически при клике на товар -->
 </div>
-</div>
-
 </main>
 
-<!-- Футер в стиле Ozon -->
-<footer class="bg-white border-t border-slate-200 mt-12">
-<div class="max-w-7xl mx-auto px-4 py-8">
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+<!-- Футер -->
+<footer class="site-footer">
+<div class="container footer-inner">
 <div>
-<div class="inline-block bg-mozon-blue text-white font-black text-xl px-2.5 py-0.5 rounded-xl mb-3">MOZON</div>
-<p class="text-mozon-gray text-xs leading-relaxed">
-Первый межгалактический маркетплейс нематериальных ценностей, времени и космической недвижимости. Официальная валюта — морковки Ozon 🥕.
-</p>
+<strong style="color: var(--mozon-dark); font-size: 15px;">MOZON</strong> — маркетплейс нематериальных ценностей и космических чудес.
 </div>
 <div>
-<h4 class="font-bold text-mozon-dark mb-2.5">Покупателям</h4>
-<ul class="space-y-1.5 text-xs text-mozon-gray">
-<li><a href="#" onclick="event.preventDefault(); showToast('Оплата принимается только свежими цифровыми морковками!')" class="hover:text-mozon-blue">Как платить морковками</a></li>
-<li><a href="#" onclick="event.preventDefault(); showToast('Доставка осуществляется со скоростью мысли.')" class="hover:text-mozon-blue">Телепортация заказов</a></li>
-<li><a href="#" onclick="event.preventDefault(); showToast('Возврат вчерашнего дня возможен только в течение 24 часов!')" class="hover:text-mozon-blue">Возврат воспоминаний</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold text-mozon-dark mb-2.5">Гарантии</h4>
-<ul class="space-y-1.5 text-xs text-mozon-gray">
-<li><a href="#" onclick="event.preventDefault(); showToast('Сертифицировано Советом Галактики!')" class="hover:text-mozon-blue">Сертификаты на лунный грунт</a></li>
-<li><a href="#" onclick="event.preventDefault(); showToast('100% защита от пространственно-временных парадоксов.')" class="hover:text-mozon-blue">Защита от парадоксов</a></li>
-</ul>
-</div>
-<div class="bg-mozon-bg p-4 rounded-2xl">
-<div class="font-bold text-mozon-dark text-xs mb-1">Нужно больше морковок?</div>
-<p class="text-[11px] text-mozon-gray mb-3">Нажмите кнопку ниже, чтобы получить бонусный урожай на счёт.</p>
-<button onclick="addFreeCarrots()" class="w-full bg-mozon-carrot hover:bg-orange-600 text-white font-bold text-xs py-2 rounded-xl transition">
-Собрать урожай +1 000 🥕
-</button>
-</div>
-</div>
-<div class="border-t border-slate-100 mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-mozon-gray gap-2">
-<span>© 2026 ООО «Мозон Интернэшнл». Все права защищены во всех измерениях.</span>
-<span>Сделано с любовью и морковками 🥕</span>
+Валюта расчетов: Морковки Ozon 🥕 • Доставка телепортацией 24/7
 </div>
 </div>
 </footer>
 
-<!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
-<div id="cartModal" class="hidden fixed inset-0 z-50 overflow-hidden">
-<!-- Затемнение фона -->
-<div onclick="closeCartModal()" class="absolute inset-0 bg-mozon-dark/60 backdrop-blur-xs transition-opacity"></div>
+<!-- ВЫДВИЖНАЯ КОРЗИНА -->
+<div id="cartDrawer" class="drawer-backdrop hidden">
+<div class="drawer-panel" role="dialog" aria-label="Корзина покупок">
+<div class="panel-header">
+<h2 style="font-size: 20px; font-weight: 900;">Корзина <span id="drawerCartCount" style="color: var(--mozon-blue);">(0)</span></h2>
+<button type="button" id="closeCartBtn" style="font-size: 20px; padding: 4px 10px; color: var(--mozon-gray);">✕</button>
+</div>
+<div class="panel-body" id="cartItemsList"></div>
+<div class="panel-footer" id="cartFooterBox">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mozon-gray); margin-bottom: 6px;">
+<span>Ваш баланс:</span>
+<strong style="color: var(--mozon-carrot);" id="drawerBalanceText">15 000 🥕</strong>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mozon-gray); margin-bottom: 10px;">
+<span>Скидка Mozon:</span>
+<strong style="color: var(--mozon-pink);" id="drawerDiscountText">-0 🥕</strong>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 900; margin-bottom: 14px;">
+<span>Итого к оплате:</span>
+<span style="color: var(--mozon-carrot);" id="drawerTotalText">0 🥕</span>
+</div>
+<button type="button" class="btn-primary-lg" id="checkoutBtn" style="margin-bottom: 0;">Оплатить морковками 🥕</button>
+</div>
+</div>
+</div>
 
-<!-- Выдвижная панель справа -->
-<div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-<div class="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full">
-<!-- Заголовок корзины -->
-<div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-<div class="flex items-center gap-2">
-<h2 class="text-xl font-extrabold text-mozon-dark">Корзина</h2>
-<span id="cartModalHeaderCount" class="bg-mozon-blueLight text-mozon-blue text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+<!-- МОДАЛЬНОЕ ОКНО "ЗАКАЗЫ" -->
+<div id="ordersModal" class="modal-backdrop hidden">
+<div class="modal-card" role="dialog" aria-label="История заказов">
+<div class="panel-header">
+<h2 style="font-size: 20px; font-weight: 900;">📦 Мои заказы</h2>
+<button type="button" id="closeOrdersBtn" style="font-size: 20px; padding: 4px 10px; color: var(--mozon-gray);">✕</button>
 </div>
-<button onclick="closeCartModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-</button>
+<div class="panel-body" id="ordersListBody"></div>
+</div>
 </div>
 
-<!-- Список товаров в корзине -->
-<div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
-<!-- Рендерится через JS -->
-</div>
-
-<!-- Итого и оформление заказа -->
-<div id="cartFooter" class="border-t border-slate-100 p-5 bg-slate-50">
-<div class="flex items-center justify-between text-xs text-mozon-gray mb-1.5">
-<span>Ваш баланс морковок:</span>
-<span class="font-bold text-mozon-carrot"><span id="cartBalanceDisplay">12 500</span> 🥕</span>
-</div>
-<div class="flex items-center justify-between text-xs text-mozon-gray mb-3">
-<span>Скидка по Mozon Карте:</span>
-<span id="cartDiscountDisplay" class="font-bold text-mozon-pink">-0 🥕</span>
-</div>
-<div class="flex items-center justify-between text-lg font-black text-mozon-dark mb-4">
-<span>Итого:</span>
-<span id="cartTotalDisplay" class="text-mozon-carrot">0 🥕</span>
-</div>
-<button onclick="checkoutOrder()" class="w-full bg-mozon-blue hover:bg-mozon-blueDark active:scale-[0.99] text-white font-bold py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-<span>Оплатить морковками</span>
+<!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ -->
+<div id="toastBox" class="toast-box hidden-toast" role="status">
 <span>🥕</span>
-</button>
-</div>
-</div>
-</div>
+<span id="toastMessage">Готово!</span>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО УСПЕШНОГО ЗАКАЗА -->
-<div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-<div onclick="closeSuccessModal()" class="absolute inset-0 bg-mozon-dark/60 backdrop-blur-xs"></div>
-<div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl transform transition-all">
-<div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 animate-bounce">
-🥕
-</div>
-<h3 class="text-2xl font-black text-mozon-dark mb-2">Заказ оплачен морковками!</h3>
-<p id="successModalMessage" class="text-sm text-mozon-gray mb-6 leading-relaxed">
-Курьер-телепорт уже вылетел сквозь кротовую нору. Ожидайте прибытие заказа через 3... 2... 1... Уже у вас!
-</p>
-<div class="bg-mozon-carrotBg rounded-2xl p-3 mb-6 text-xs font-semibold text-mozon-carrot">
-Начислено +150 🥕 кэшбэка за покупку чудес!
-</div>
-<button onclick="closeSuccessModal()" class="w-full bg-mozon-blue hover:bg-mozon-blueDark text-white font-bold py-3 rounded-xl transition">
-Отлично, за чудесами!
-</button>
-</div>
-</div>
-
-<!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) -->
-<div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-<div class="bg-mozon-dark text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 max-w-sm">
-<span class="text-lg">🥕</span>
-<span id="toastText">Уведомление</span>
-</div>
-</div>
-
-<!-- JAVASCRIPT ЛОГИКА -->
 <script>
-// База данных 10 необычных товаров
-const products = [
+(function () {
+"use strict";
+
+// 10 уникальных товаров с авторскими SVG-иллюстрациями
+var PRODUCTS = [
 {
 id: 1,
-title: "Участок на Луне (10 соток в Море Спокойствия)",
-category: "Космос и миры",
+title: "Участок на Луне (Море Спокойствия, 10 соток)",
+category: "Космос и время",
+isFresh: false,
 price: 4500,
-oldPrice: 6200,
-discount: 27,
+oldPrice: 6800,
+discount: 34,
 rating: 4.9,
-reviewsCount: 342,
+reviewsCount: 418,
 badge: "Хит Галактики",
-badgeColor: "bg-mozon-pink",
-deliveryText: "Завтра, телепортом",
-gradient: "from-indigo-900 via-slate-900 to-blue-950",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;circle cx="30" cy="35" r="2" fill="#FFF" opacity="0.8"/&gt; &lt;circle cx="170" cy="40" r="2.5" fill="#FFF" opacity="0.9"/&gt; &lt;circle cx="155" cy="150" r="1.5" fill="#FFF" opacity="0.7"/&gt; &lt;circle cx="40" cy="155" r="2" fill="#FFF" opacity="0.6"/&gt; &lt;circle cx="100" cy="105" r="58" fill="#E2E8F0"/&gt; &lt;circle cx="100" cy="105" r="58" fill="url(#moonGrad)"/&gt; &lt;circle cx="80" cy="85" r="12" fill="#CBD5E1" opacity="0.7"/&gt; &lt;circle cx="122" cy="115" r="16" fill="#CBD5E1" opacity="0.6"/&gt; &lt;circle cx="92" cy="132" r="8" fill="#CBD5E1" opacity="0.8"/&gt; &lt;!-- Флажок участка --&gt; &lt;line x1="105" y1="48" x2="105" y2="20" stroke="#F91155" stroke-width="3" stroke-linecap="round"/&gt; &lt;polygon points="105,20 132,27 105,34" fill="#F91155"/&gt; &lt;defs&gt; &lt;radialGradient id="moonGrad" cx="35%" cy="35%" r="65%"&gt; &lt;stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/&gt; &lt;stop offset="100%" stop-color="#64748B" stop-opacity="0.4"/&gt; &lt;/radialGradient&gt; &lt;/defs&gt; &lt;/svg&gt;,
-description: "Ровный, живописный участок площадью ровно 10 соток на видимой стороне Луны с потрясающим видом на Землю. Идеально подходит для строительства дачи, парковки лунохода и выращивания космической моркови. Соседи тихие (ближайший кратер в 15 км).",
+gradClass: "grad-1",
+delivery: "Завтра, телепортом",
+description: "Ровный солнечный участок площадью 10 соток на видимой стороне Луны с видом на Землю. Идеально подходит для постройки дачи, парковки лунохода и выращивания космической моркови. Соседи тихие, ближайший кратер в 12 км.",
 specs: [
-{ name: "Локация", value: "Море Спокойствия, сектор 7G" },
-{ name: "Площадь", value: "10 соток (1 000 м²)" },
-{ name: "Атмосфера", value: "Отсутствует (нужен скафандр)" },
-{ name: "Документы", value: "Сертификат с печатью Лунатика" },
-{ name: "Вес в граммах счастья", value: "9 800 г" }
- ],
+["Локация", "Море Спокойствия, сектор 7G"],
+["Площадь", "10 соток (1 000 м²)"],
+["Атмосфера", "Вакуум (рекомендуем скафандр)"],
+["Документы", "Сертификат Лунатика с голограммой"]
+],
 reviews: [
-{ author: "Илон М.", rating: 5, date: "2 дня назад", text: "Отличный участок, грунт мягкий, сигнал Starlink ловит на 5 из 5. Уже завез стройматериалы!" },
-{ author: "Незнайка", rating: 5, date: "Неделю назад", text: "Посадил гигантские растения, всё взошло! Рекомендую брать сразу два." }
- ]
+{ author: "Илон М.", rating: 5, date: "2 дня назад", text: "Отличный грунт, сигнал ловит стабильно. Уже присмотрел место под теплицу!" },
+{ author: "Незнайка", rating: 5, date: "Неделю назад", text: "Посадил гигантские растения, всё взошло за ночь. Рекомендую!" }
+ ],
+svg: '<svg viewBox="0 0 160 160"><circle cx="24" cy="28" r="2" fill="#FFF"/><circle cx="136" cy="34" r="2.5" fill="#FFF"/><circle cx="130" cy="126" r="2" fill="#FFF"/><circle cx="80" cy="88" r="46" fill="#E2E8F0"/><circle cx="64" cy="72" r="9" fill="#CBD5E1"/><circle cx="98" cy="96" r="12" fill="#CBD5E1"/><circle cx="74" cy="108" r="6" fill="#CBD5E1"/><line x1="84" y1="42" x2="84" y2="18" stroke="#F91155" stroke-width="3" stroke-linecap="round"/><polygon points="84,18 108,24 84,30" fill="#F91155"/></svg>'
 },
 {
 id: 2,
-title: "Воздух воспоминаний (банка с ароматом летних каникул 1998 года)",
-category: "Эмоции и время",
+title: "Воздух воспоминаний (Лето 1998 у бабушки на даче)",
+category: "Атмосфера и память",
+isFresh: true,
 price: 890,
-oldPrice: 1290,
-discount: 31,
+oldPrice: 1350,
+discount: 34,
 rating: 5.0,
-reviewsCount: 1204,
+reviewsCount: 1290,
 badge: "Выбор покупателей",
-badgeColor: "bg-mozon-blue",
-deliveryText: "Сегодня за 15 мин",
-gradient: "from-amber-400 via-orange-400 to-rose-400",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Стеклянная банка --&gt; &lt;rect x="62" y="52" width="76" height="106" rx="18" fill="rgba(255,255,255,0.35)" stroke="#FFFFFF" stroke-width="3"/&gt; &lt;!-- Крышка --&gt; &lt;rect x="68" y="38" width="64" height="14" rx="5" fill="#F91155"/&gt; &lt;rect x="72" y="34" width="56" height="6" rx="3" fill="#FF4D80"/&gt; &lt;!-- Облачка ностальгии внутри --&gt; &lt;circle cx="92" cy="105" r="18" fill="#FFFBEB" opacity="0.85"/&gt; &lt;circle cx="112" cy="108" r="15" fill="#FEF3C7" opacity="0.85"/&gt; &lt;circle cx="100" cy="92" r="16" fill="#FFFFFF" opacity="0.9"/&gt; &lt;!-- Искры --&gt; &lt;path d="M100 66 L102 72 L108 74 L102 76 L100 82 L98 76 L92 74 L98 72 Z" fill="#FDE047"/&gt; &lt;rect x="76" y="124" width="48" height="16" rx="4" fill="#FFFFFF" opacity="0.9"/&gt; &lt;text x="100" y="135" font-size="9" font-weight="bold" fill="#001A34" text-anchor="middle"&gt;ЛЕТО 1998&lt;/text&gt; &lt;/svg&gt;,
-description: "Герметичная стеклянная банка объемом 0.7 литра, наполненная концентрированным воздухом того самого беззаботного лета. В букете раскрываются ноты свежескошенной травы, бабушкиных пирожков, нагретого асфальта после дождя и картриджей для Dendy.",
+gradClass: "grad-2",
+delivery: "Сегодня за 15 мин",
+description: "Герметичная стеклянная банка 0.7 л с концентрированным воздухом того самого беззаботного лета. В аромате раскрываются ноты свежескошенной травы, теплых пирожков, дождя на асфальте и картриджей для приставки.",
 specs: [
-{ name: "Год урожая", value: "Июль 1998 г." },
-{ name: "Срок годности", value: "Бесконечно (не открывать на сквозняке)" },
-{ name: "Страна-производитель", value: "Страна Детства" },
-{ name: "Количество вдохов", value: "До 45 глубоких вдохов" },
-{ name: "Вес в граммах счастья", value: "1 998 г" }
- ],
+["Год урожая", "Июль 1998 года"],
+["Количество вдохов", "До 50 глубоких вдохов"],
+["Срок годности", "Бесконечно (не открывать на ветру)"],
+["Происхождение", "Деревня Счастливое Детство"]
+],
 reviews: [
-{ author: "Александр К.", rating: 5, date: "Вчера", text: "Открыл на 5 секунд, чуть не прослезился. Вспомнил, как гонял на велике до темноты." },
-{ author: "Марина В.", rating: 5, date: "3 дня назад", text: "Запах просто волшебный! Закрыла обратно, бережно храню на случай дедлайнов." }
- ]
+{ author: "Александр К.", rating: 5, date: "Вчера", text: "Открыл на 5 секунд — чуть не прослезился. Вспомнил, как гонял на велике до заката." },
+{ author: "Марина В.", rating: 5, date: "4 дня назад", text: "Храню на рабочем столе, открываю во время сложных отчетов. Работает безотказно!" }
+ ],
+svg: '<svg viewBox="0 0 160 160"><rect x="48" y="42" width="64" height="86" rx="14" fill="rgba(255,255,255,0.3)" stroke="#FFF" stroke-width="3"/><rect x="54" y="30" width="52" height="12" rx="4" fill="#F91155"/><circle cx="72" cy="84" r="14" fill="#FFFBEB"/><circle cx="90" cy="86" r="12" fill="#FEF3C7"/><circle cx="80" cy="74" r="13" fill="#FFF"/><rect x="60" y="102" width="40" height="14" rx="4" fill="#FFF"/><text x="80" y="112" font-size="8" font-weight="bold" fill="#001A34" text-anchor="middle">ЛЕТО 98</text></svg>'
 },
 {
 id: 3,
-title: "Вчерашний день (запечатанный в хроно-капсулу)",
-category: "Эмоции и время",
-price: 1950,
-oldPrice: 2500,
-discount: 22,
-rating: 4.8,
-reviewsCount: 189,
-badge: "Ограничено",
-badgeColor: "bg-purple-600",
-deliveryText: "Вчера (уже доставлен)",
-gradient: "from-violet-600 via-purple-600 to-indigo-700",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Капсула времени --&gt; &lt;rect x="70" y="32" width="60" height="136" rx="30" fill="rgba(255,255,255,0.2)" stroke="#A5F3FC" stroke-width="4"/&gt; &lt;path d="M70 62 H130 M70 138 H130" stroke="#A5F3FC" stroke-width="3"/&gt; &lt;!-- Циферблат внутри --&gt; &lt;circle cx="100" cy="100" r="24" fill="#FFFFFF" opacity="0.95"/&gt; &lt;circle cx="100" cy="100" r="20" fill="none" stroke="#6366F1" stroke-width="2" stroke-dasharray="3 3"/&gt; &lt;!-- Стрелки назад --&gt; &lt;line x1="100" y1="100" x2="100" y2="85" stroke="#F91155" stroke-width="3" stroke-linecap="round"/&gt; &lt;line x1="100" y1="100" x2="88" y2="104" stroke="#001A34" stroke-width="3" stroke-linecap="round"/&gt; &lt;circle cx="100" cy="100" r="3" fill="#001A34"/&gt; &lt;/svg&gt;,
-description: "Полноценные 24 часа вчерашнего дня, бережно свернутые и помещенные в ударопрочную хроно-капсулу. Позволяет заново пережить удачный момент, досмотреть сон или сказать ту самую остроумную фразу в споре, которая пришла в голову только в душе.",
+title: "Кнопка «Отменить неловкий момент» (на 15 секунд назад)",
+category: "Суперспособности",
+isFresh: false,
+price: 3900,
+oldPrice: 5500,
+discount: 29,
+rating: 5.0,
+reviewsCount: 940,
+badge: "Спасение нервов",
+gradClass: "grad-3",
+delivery: "Мгновенно",
+description: "Карманный хроно-брелок с одной большой синей кнопкой. Позволяет откатить реальность ровно на 15 секунд назад, если вы случайно сказали «И вам приятного аппетита» в ответ на «Приятного полета» или отправили сообщение не в тот чат.",
 specs: [
-{ name: "Длительность", value: "24 часа 00 минут" },
-{ name: "Совместимость", value: "Любая временная линия" },
-{ name: "Хранение", value: "При комнатной температуре" },
-{ name: "Страна-производитель", value: "НИИ Времени и Сна" },
-{ name: "Вес в граммах счастья", value: "2 400 г" }
- ],
+["Глубина отката", "Ровно 15 секунд"],
+["Перезарядка", "1 раз в сутки от солнечного света"],
+["Радиус действия", "Вся планета Земля"],
+["Защита от парадоксов", "Встроенная"]
+],
 reviews: [
-{ author: "Док Браун", rating: 5, date: "Завтра", text: "Отличная сборка конденсатора потока. Никаких временных петель не возникло!" },
-{ author: "Ольга С.", rating: 4, date: "4 дня назад", text: "Использовала, чтобы еще раз поспать в воскресенье. Супер!" }
- ]
+{ author: "Денис Р.", rating: 5, date: "3 часа назад", text: "Спасла меня на созвоне с директором, когда я забыл выключить микрофон!" },
+{ author: "Ольга С.", rating: 5, date: "5 дней назад", text: "Незаменимая вещь. Теперь сплю спокойно и не вспоминаю неловкие фразы в 3 ночи." }
+ ],
+svg: '<svg viewBox="0 0 160 160"><rect x="34" y="44" width="92" height="72" rx="18" fill="#FFF"/><rect x="42" y="50" width="76" height="56" rx="12" fill="#E6F0FF"/><path d="M68 74 L54 84 L68 94" fill="none" stroke="#005BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 84 H90 A12 12 0 0 1 90 106 H76" fill="none" stroke="#005BFF" stroke-width="5" stroke-linecap="round"/><text x="86" y="68" font-size="11" font-weight="900" fill="#F91155" text-anchor="middle">-15 СЕК</text></svg>'
 },
 {
 id: 4,
-title: "Невидимый плащ (б/у, немного потертый на локтях)",
-category: "Артефакты",
-price: 3200,
-oldPrice: 5400,
-discount: 41,
-rating: 4.7,
-reviewsCount: 512,
-badge: "Уценка -41%",
-badgeColor: "bg-mozon-pink",
-deliveryText: "Завтра",
-gradient: "from-teal-500 via-emerald-600 to-cyan-700",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Силуэт плаща пунктиром (невидимость) --&gt; &lt;path d="M75 45 L125 45 L148 155 L100 145 L52 155 Z" fill="rgba(255,255,255,0.18)" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"/&gt; &lt;!-- Воротник --&gt; &lt;path d="M75 45 Q100 62 125 45" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/&gt; &lt;!-- Заплатка на локте (видимая!) --&gt; &lt;rect x="60" y="96" width="14" height="14" rx="3" fill="#FF6B00" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(-12 67 103)"/&gt; &lt;!-- Блеск --&gt; &lt;circle cx="122" cy="80" r="3" fill="#FFFFFF"/&gt; &lt;circle cx="95" cy="115" r="2" fill="#FFFFFF"/&gt; &lt;/svg&gt;,
-description: "Легендарный плащ-невидимка с пробегом. Полностью скрывает владельца от посторонних глаз, начальства и контролеров. Предыдущий владелец активно опирался на стол, поэтому левый локоть при определенном освещении слегка мерцает. Стирать только в режиме «Невидимая деликатная».",
+title: "Понедельник, который начинается в субботу",
+category: "Космос и время",
+isFresh: true,
+price: 2100,
+oldPrice: 3000,
+discount: 30,
+rating: 4.9,
+reviewsCount: 615,
+badge: "Одобрено НИИЧАВО",
+gradClass: "grad-4",
+delivery: "Завтра утром",
+description: "Сертифицированный календарный феномен: полноценный рабочий понедельник, обладающий атмосферой, бодростью и свободой субботнего утра. Дела решаются сами собой, кофе не остывает, а будильник звонит только тогда, когда вы уже выспались.",
 specs: [
-{ name: "Размер", value: "Универсальный (44–56)" },
-{ name: "Состояние", value: "Б/у, потертость на локте 3 см" },
-{ name: "Степень невидимости", value: "98.4%" },
-{ name: "Материал", value: "Шерсть демимаски + нейлон" },
-{ name: "Вес в граммах счастья", value: "350 г" }
- ],
+["Длительность", "24 часа чистого вдохновения"],
+["Уровень стресса", "0%"],
+["Совместимость", "Любой график работы и учебы"],
+["Производитель", "НИИ Чародейства и Волшебства"]
+],
 reviews: [
-{ author: "Гарри П.", rating: 5, date: "5 дней назад", text: "Узнаю свой старый плащ! Локоть легко чинится заклинанием Репаро, берите смело." },
-{ author: "Дмитрий", rating: 4, date: "2 недели назад", text: "Работает отлично, только один раз потерял его в прихожей — искал два часа на ощупь." }
- ]
+{ author: "Александр П.", rating: 5, date: "В понедельник", text: "Успел сделать недельный план до обеда и еще сходил в парк. Магия!" },
+{ author: "Елена Т.", rating: 5, date: "2 недели назад", text: "Беру сразу упаковку на весь месяц, лучшая инвестиция морковок." }
+ ],
+svg: '<svg viewBox="0 0 160 160"><rect x="36" y="36" width="88" height="88" rx="16" fill="#FFF"/><rect x="36" y="36" width="88" height="26" rx="12" fill="#F91155"/><text x="80" y="53" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">ПН = СБ</text><text x="80" y="96" font-size="30" font-weight="900" fill="#001A34" text-anchor="middle">1</text><circle cx="110" cy="108" r="10" fill="#10B981"/><path d="M105 108 L109 112 L116 104" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/></svg>'
 },
 {
 id: 5,
-title: "Тень от облака (ручная, не требует выгула)",
+title: "Невидимый плащ для созвонов в Zoom",
 category: "Артефакты",
-price: 650,
-oldPrice: 900,
-discount: 28,
-rating: 4.9,
-reviewsCount: 276,
-badge: "Эко-товар",
-badgeColor: "bg-emerald-500",
-deliveryText: "Сегодня",
-gradient: "from-sky-400 via-blue-500 to-indigo-500",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Облако наверху --&gt; &lt;path d="M65 82 A18 18 0 0 1 88 64 A24 24 0 0 1 132 70 A16 16 0 0 1 138 100 L65 100 A14 14 0 0 1 65 82 Z" fill="#FFFFFF"/&gt; &lt;!-- Милая тень внизу с глазками --&gt; &lt;ellipse cx="102" cy="148" rx="44" ry="16" fill="#001A34" opacity="0.65"/&gt; &lt;circle cx="92" cy="146" r="2.5" fill="#FFFFFF"/&gt; &lt;circle cx="112" cy="146" r="2.5" fill="#FFFFFF"/&gt; &lt;path d="M98 151 Q102 155 106 151" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/&gt; &lt;/svg&gt;,
-description: "Ласковая, полностью прирученная тень от кучевого облака. Следует за хозяином в жаркий летний день, создавая комфортную прохладу +22°C. Не лает, не линяет, питается солнечными зайчиками. Идеальный питомец для жителей южных городов.",
+isFresh: false,
+price: 2750,
+oldPrice: 4200,
+discount: 35,
+rating: 4.8,
+reviewsCount: 532,
+badge: "Хит удаленки",
+gradClass: "grad-5",
+delivery: "Сегодня",
+description: "Легкая накидка со встроенным оптическим нейро-фильтром. Для всех участников видеоконференции вы выглядите в строгом деловом костюме с внимательным взглядом, даже если на самом деле вы в пижаме пьете чай с бутербродом.",
 specs: [
-{ name: "Порода облака", value: "Кучевое пушистое" },
-{ name: "Размах прохлады", value: "2.5 метра" },
-{ name: "Уход", value: "Не требует выгула и корма" },
-{ name: "Характер", value: "Спокойный, дружелюбный" },
-{ name: "Вес в граммах счастья", value: "0.01 г" }
- ],
+["Размер", "Универсальный (42–58)"],
+["Режимы проекции", "Деловой костюм / Внимательный кивок"],
+["Маскировка звука", "Скрывает хруст печенья"],
+["Материал", "100% цифровой шелк"]
+],
 reviews: [
-{ author: "Елена Т.", rating: 5, date: "3 дня назад", text: "Спасла меня в июльскую жару! Очень преданная, даже в метро за мной заходит." },
-{ author: "Игорь", rating: 5, date: "10 дней назад", text: "Кот сначала шипел на неё, а теперь спят вместе на полу." }
- ]
+{ author: "Артем В.", rating: 5, date: "Вчера", text: "Провел в нем 4 планерки подряд, пока лежал под пледом. Коллеги хвалили за свежий вид!" },
+{ author: "Светлана", rating: 4, date: "6 дней назад", text: "Отличная вещь, главное не забыть снять перед выходом в магазин." }
+ ],
+svg: '<svg viewBox="0 0 160 160"><path d="M58 34 L102 34 L120 126 L80 116 L40 126 Z" fill="rgba(255,255,255,0.22)" stroke="#FFF" stroke-width="3" stroke-dasharray="7 5"/><path d="M58 34 Q80 48 102 34" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/><rect x="62" y="66" width="36" height="24" rx="6" fill="#005BFF"/><circle cx="80" cy="78" r="5" fill="#FFF"/></svg>'
 },
 {
 id: 6,
-title: "Билет в параллельную вселенную (в один конец, место у окна)",
-category: "Космос и миры",
-price: 9900,
-oldPrice: 14500,
-discount: 32,
+title: "Wi-Fi роутер из параллельной вселенной (ловит идеи)",
+category: "Артефакты",
+isFresh: false,
+price: 5200,
+oldPrice: 7400,
+discount: 30,
 rating: 4.9,
-reviewsCount: 84,
-badge: "Премиум",
-badgeColor: "bg-mozon-dark",
-deliveryText: "Мгновенно на email",
-gradient: "from-fuchsia-600 via-pink-600 to-rose-600",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Билет --&gt; &lt;g transform="rotate(-10 100 100)"&gt; &lt;rect x="32" y="62" width="136" height="76" rx="12" fill="#FEF08A" stroke="#FFFFFF" stroke-width="3"/&gt; &lt;line x1="126" y1="62" x2="126" y2="138" stroke="#CA8A04" stroke-width="2" stroke-dasharray="5 4"/&gt; &lt;text x="78" y="92" font-size="11" font-weight="900" fill="#001A34" text-anchor="middle"&gt;MULTIVERSE&lt;/text&gt; &lt;text x="78" y="108" font-size="9" font-weight="bold" fill="#854D0E" text-anchor="middle"&gt;ONE WAY • WINDOW&lt;/text&gt; &lt;rect x="46" y="116" width="64" height="10" rx="3" fill="#005BFF"/&gt; &lt;text x="147" y="104" font-size="12" font-weight="900" fill="#F91155" text-anchor="middle"&gt;№42&lt;/text&gt; &lt;/g&gt; &lt;/svg&gt;,
-description: "Посадочный талон с открытой датой в любую из 10^500 доступных параллельных вселенных. Вы можете выбрать мир, где динозавры не вымерли, где понедельник — выходной или где вы стали рок-звездой. Гарантированное место у иллюминатора гиперпространственного экспресса.",
+reviewsCount: 311,
+badge: "Выбор творцов",
+gradClass: "grad-6",
+delivery: "Завтра",
+description: "Четырехантенный квантовый маршрутизатор, подключающийся напрямую к ноосфере и соседним измерениям. Вместо обычного интернета раздает готовые гениальные идеи для стартапов, подарков, дипломных работ и ужина из того, что есть в холодильнике.",
 specs: [
-{ name: "Класс обслуживания", value: "Бизнес-портал" },
-{ name: "Место", value: "12A (у окна на червоточину)" },
-{ name: "Багаж", value: "Ручная кладь до 10 кг воспоминаний" },
-{ name: "Возврат билета", value: "Не предусмотрен (в один конец)" },
-{ name: "Вес в граммах счастья", value: "15 000 г" }
- ],
+["Скорость потока", "100 гениальных мыслей/сек"],
+["Количество антенн", "4 межпространственные"],
+["Радиус покрытия", "Вся квартира + балкон"],
+["Пароль по умолчанию", "evrika2026"]
+],
 reviews: [
-{ author: "Рик С.", rating: 5, date: "Неделю назад", text: "Улетел во вселенную C-137, полет прошел гладко, орешки в портале давали." },
-{ author: "Анна", rating: 5, date: "Месяц назад", text: "Пишу уже из мира, где пицца не калорийная. Спасибо Mozon!" }
- ]
+{ author: "Рик С.", rating: 5, date: "4 дня назад", text: "Поймал сигнал из вселенной C-137, за вечер написал книгу и починил тостер." },
+{ author: "Игорь К.", rating: 5, date: "Неделю назад", text: "Больше не сижу перед пустым листом, идеи летят на максимальной скорости!" }
+ ],
+svg: '<svg viewBox="0 0 160 160"><line x1="54" y1="90" x2="44" y2="42" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><line x1="80" y1="90" x2="80" y2="36" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><line x1="106" y1="90" x2="116" y2="42" stroke="#FFF" stroke-width="4" stroke-linecap="round"/><rect x="34" y="88" width="92" height="32" rx="10" fill="#FFF"/><circle cx="52" cy="104" r="4" fill="#10B981"/><circle cx="66" cy="104" r="4" fill="#005BFF"/><circle cx="80" cy="104" r="4" fill="#F91155"/><path d="M68 26 Q80 18 92 26" fill="none" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/></svg>'
 },
 {
 id: 7,
-title: "Звук мурлыканья кота (на виниловой пластинке бесконечного воспроизведения)",
-category: "Артефакты",
-price: 1250,
-oldPrice: 1600,
-discount: 22,
-rating: 5.0,
-reviewsCount: 890,
+title: "Банка тишины в метро в час пик (0.5 л)",
+category: "Атмосфера и память",
+isFresh: true,
+price: 690,
+oldPrice: 990,
+discount: 30,
+rating: 4.9,
+reviewsCount: 845,
 badge: "Антистресс",
-badgeColor: "bg-mozon-carrot",
-deliveryText: "Завтра",
-gradient: "from-slate-800 via-zinc-800 to-neutral-900",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Виниловая пластинка --&gt; &lt;circle cx="100" cy="100" r="64" fill="#18181B" stroke="#3F3F46" stroke-width="3"/&gt; &lt;circle cx="100" cy="100" r="50" fill="none" stroke="#27272A" stroke-width="2"/&gt; &lt;circle cx="100" cy="100" r="38" fill="none" stroke="#27272A" stroke-width="2"/&gt; &lt;!-- Яблоко пластинки с котиком --&gt; &lt;circle cx="100" cy="100" r="24" fill="#FF6B00"/&gt; &lt;!-- Ушки кота --&gt; &lt;polygon points="88,92 92,80 98,90" fill="#FFFFFF"/&gt; &lt;polygon points="112,92 108,80 102,90" fill="#FFFFFF"/&gt; &lt;circle cx="100" cy="98" r="10" fill="#FFFFFF"/&gt; &lt;circle cx="100" cy="100" r="3" fill="#18181B"/&gt; &lt;/svg&gt;,
-description: "Коллекционный 180-граммовый винил с записью эталонного тракторного мурлыканья рыжего кота Барсика. Закольцованная дорожка играет бесконечно, мгновенно снижая уровень стресса, артериальное давление и желание проверять рабочую почту.",
+gradClass: "grad-7",
+delivery: "Сегодня за 30 мин",
+description: "Кристально чистая акустическая тишина, собранная в библиотеке в полночь. При открытии крышки создает вокруг вас купол абсолютного спокойствия радиусом 1.5 метра: не слышно шума тоннеля, громких разговоров и чужих сериалов без наушников.",
 specs: [
-{ name: "Частота мурлыканья", value: "26 Гц (терапевтическая)" },
-{ name: "Длительность", value: "Бесконечный цикл (∞)" },
-{ name: "Исполнитель", value: "Кот Барсик (соло)" },
-{ name: "Скорость", value: "33 1/3 об/мин" },
-{ name: "Вес в граммах счастья", value: "5 500 г" }
- ],
+["Объем", "0.5 литра чистой тишины"],
+["Шумоподавление", "-99 дБ вокруг владельца"],
+["Время действия", "До 45 минут поездки"],
+["Упаковка", "Многоразовая банка с защелкой"]
+],
 reviews: [
-{ author: "Светлана", rating: 5, date: "Вчера", text: "Включаю перед сном — засыпаю за 2 минуты! Даже мой собственный кот приходит послушать." },
-{ author: "Максим", rating: 5, date: "6 дней назад", text: "Теплый аналоговый звук, никакого цифрового мяуканья. Шедевр." }
- ]
+{ author: "Анна М.", rating: 5, date: "Вчера", text: "Езжу с ней на кольцевой ветке каждый день — как будто плыву в облаке!" },
+{ author: "Павел Д.", rating: 5, date: "10 дней назад", text: "Лучше любых наушников с шумодавом. И уши не устают." }
+ ],
+svg: '<svg viewBox="0 0 160 160"><rect x="52" y="44" width="56" height="82" rx="14" fill="rgba(255,255,255,0.28)" stroke="#FFF" stroke-width="3"/><rect x="58" y="34" width="44" height="10" rx="4" fill="#38BDF8"/><path d="M68 84 H76 L86 74 V96 L76 86 H68 Z" fill="#FFF"/><line x1="94" y1="78" x2="104" y2="92" stroke="#F91155" stroke-width="3" stroke-linecap="round"/><line x1="104" y1="78" x2="94" y2="92" stroke="#F91155" stroke-width="3" stroke-linecap="round"/></svg>'
 },
 {
 id: 8,
-title: "Личное карманное солнце (для пасмурных дней в Питере)",
-category: "Космос и миры",
-price: 2490,
-oldPrice: 3500,
-discount: 29,
+title: "Билет на поезд в детство (плацкарт, боковушка у окна)",
+category: "Атмосфера и память",
+isFresh: false,
+price: 1790,
+oldPrice: 2490,
+discount: 28,
 rating: 5.0,
-reviewsCount: 2150,
-badge: "Топ в СПб",
-badgeColor: "bg-mozon-blue",
-deliveryText: "Сегодня за 1 час",
-gradient: "from-yellow-400 via-amber-500 to-orange-500",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Лучи --&gt; &lt;g stroke="#FEF08A" stroke-width="5" stroke-linecap="round"&gt; &lt;line x1="100" y1="24" x2="100" y2="42"/&gt; &lt;line x1="100" y1="158" x2="100" y2="176"/&gt; &lt;line x1="24" y1="100" x2="42" y2="100"/&gt; &lt;line x1="158" y1="100" x2="176" y2="100"/&gt; &lt;line x1="46" y1="46" x2="59" y2="59"/&gt; &lt;line x1="141" y1="141" x2="154" y2="154"/&gt; &lt;line x1="154" y1="46" x2="141" y2="59"/&gt; &lt;line x1="59" y1="141" x2="46" y2="154"/&gt; &lt;/g&gt; &lt;!-- Диск солнца --&gt; &lt;circle cx="100" cy="100" r="44" fill="#FFFBEB"/&gt; &lt;circle cx="100" cy="100" r="38" fill="#FDE047"/&gt; &lt;!-- Улыбка --&gt; &lt;circle cx="88" cy="94" r="3.5" fill="#92400E"/&gt; &lt;circle cx="112" cy="94" r="3.5" fill="#92400E"/&gt; &lt;path d="M88 108 Q100 120 112 108" fill="none" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/&gt; &lt;/svg&gt;,
-description: "Компактная термоядерная звезда в термозащитном чехле размером с теннисный мяч. Вырабатывает натуральный витамин D, разгоняет свинцовые тучи в радиусе 50 метров и не обжигает руки. Незаменимый аксессуар с октября по май в Санкт-Петербурге.",
+reviewsCount: 1540,
+badge: "Бестселлер",
+gradClass: "grad-8",
+delivery: "Мгновенно в личный кабинет",
+description: "Фирменный картонный билет с компостером на скорый поезд №1995 «Юность — Двор». В стоимость включены: мерный стук колес, чай в подстаканнике с лимоном, вареное яйцо, курица в фольге и бесконечное лето за окном.",
 specs: [
-{ name: "Диаметр", value: "6.5 см (помещается в карман пальто)" },
-{ name: "Температура поверхности", value: "+25°C (комфортная)" },
-{ name: "Выработка витамина D", value: "100% суточной нормы за 10 мин" },
-{ name: "Зарядка", value: "От добрых мыслей" },
-{ name: "Вес в граммах счастья", value: "8 200 г" }
- ],
+["Вагон и место", "Вагон 7, место 38 (боковушка у окна)"],
+["Включено в тариф", "Чай в подстаканнике и кроссворд"],
+["Время в пути", "Одни беззаботные выходные"],
+["Багаж", "Рюкзак с мечтами без ограничения веса"]
+],
 reviews: [
-{ author: "Артем (Невский пр.)", rating: 5, date: "Сегодня", text: "Вышел с ним на Дворцовую в ноябре — люди начали улыбаться и снимать шапки! Лучшая покупка." },
-{ author: "Ксения", rating: 5, date: "4 дня назад", text: "Теперь в квартире всегда солнечно, даже фикус ожил!" }
- ]
+{ author: "Сергей Н.", rating: 5, date: "3 дня назад", text: "Прокатился в субботу вечером. Вышел отдохнувшим так, будто месяц в отпуске был!" },
+{ author: "Наталья", rating: 5, date: "Неделю назад", text: "Чай в подстаканнике — точь-в-точь как в 10 лет. Спасибо за эмоции!" }
+ ],
+svg: '<svg viewBox="0 0 160 160"><g transform="rotate(-8 80 80)"><rect x="24" y="52" width="112" height="58" rx="10" fill="#FEF08A" stroke="#FFF" stroke-width="3"/><line x1="102" y1="52" x2="102" y2="110" stroke="#CA8A04" stroke-width="2" stroke-dasharray="4 3"/><text x="64" y="74" font-size="10" font-weight="900" fill="#001A34" text-anchor="middle">БИЛЕТ В ДЕТСТВО</text><text x="64" y="88" font-size="8" font-weight="bold" fill="#92400E" text-anchor="middle">МЕСТО 38 • У ОКНА</text><text x="119" y="85" font-size="11" font-weight="900" fill="#F91155" text-anchor="middle">№38</text></g></svg>'
 },
 {
 id: 9,
-title: "Смех младенца в флаконе (концентрат радости)",
-category: "Эмоции и время",
-price: 780,
-oldPrice: 1100,
-discount: 29,
+title: "Запасной носок из стиральной машины (универсальный)",
+category: "Артефакты",
+isFresh: false,
+price: 390,
+oldPrice: 650,
+discount: 40,
 rating: 4.9,
-reviewsCount: 415,
-badge: "100% позитив",
-badgeColor: "bg-pink-500",
-deliveryText: "Завтра",
-gradient: "from-pink-400 via-rose-400 to-amber-300",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Флакон --&gt; &lt;rect x="72" y="64" width="56" height="90" rx="22" fill="#FFFFFF" opacity="0.9"/&gt; &lt;rect x="86" y="46" width="28" height="18" rx="4" fill="#FDE047"/&gt; &lt;circle cx="100" cy="40" r="9" fill="#F91155"/&gt; &lt;!-- Жидкость радости --&gt; &lt;path d="M74 106 Q100 96 126 106 L126 132 A20 20 0 0 1 106 152 L94 152 A20 20 0 0 1 74 132 Z" fill="#FF6B00" opacity="0.85"/&gt; &lt;!-- Пузырьки смеха --&gt; &lt;circle cx="92" cy="125" r="4" fill="#FFFFFF"/&gt; &lt;circle cx="108" cy="118" r="5" fill="#FFFFFF"/&gt; &lt;circle cx="100" cy="86" r="3.5" fill="#F91155"/&gt; &lt;/svg&gt;,
-description: "Искренний, заливистый смех, собранный во время игры в «ку-ку». Достаточно одной капли на запястье, чтобы любое унылое совещание превратилось в веселый праздник. Не вызывает привыкания, разрешено использовать за рулем.",
+reviewsCount: 2310,
+badge: "Скидка -40%",
+gradClass: "grad-9",
+delivery: "Сегодня",
+description: "Легендарный носок-хамелеон, спасенный из портала внутри барабана стиральной машины. Автоматически подстраивается под цвет, размер и узор вашего одинокого носка, возвращая гармонию в ящик комода.",
 specs: [
-{ name: "Объем флакона", value: "50 мл (около 500 капель)" },
-{ name: "Действие", value: "Мгновенная улыбка до ушей" },
-{ name: "Состав", value: "100% чистый эндорфин" },
-{ name: "Срок годности", value: "36 месяцев" },
-{ name: "Вес в граммах счастья", value: "4 900 г" }
- ],
+["Размер", "Адаптивный (35–46)"],
+["Цвет", "Хамелеон (любой оттенок)"],
+["Состав", "80% хлопок, 20% квантовая магия"],
+["Устойчивость к порталам", "Максимальная"]
+],
 reviews: [
-{ author: "Виктория", rating: 5, date: "3 дня назад", text: "Брызнула в офисе в понедельник утром — весь отдел хохотал до обеда!" },
-{ author: "Павел", rating: 5, date: "2 недели назад", text: "Очень экономичный расход, хватает одного пшика." }
- ]
+{ author: "Максим Л.", rating: 5, date: "Сегодня", text: "Наконец-то закрыл гештальт с 2022 года! Подошел к синему носку с уточками идеально." },
+{ author: "Виктория", rating: 5, date: "2 дня назад", text: "Заказала сразу 5 штук, теперь в шкафу полный порядок." }
+ ],
+svg: '<svg viewBox="0 0 160 160"><path d="M66 36 H94 V84 C94 96 86 104 72 110 L52 118 C42 122 34 114 38 104 C42 94 56 88 66 82 Z" fill="#FFF"/><path d="M66 46 H94" stroke="#005BFF" stroke-width="5"/><path d="M66 56 H94" stroke="#F91155" stroke-width="5"/><circle cx="50" cy="108" r="6" fill="#FF6B00"/></svg>'
 },
 {
 id: 10,
-title: "Право на одну отмену неловкого момента из прошлого",
+title: "Сертификат на право сказать «Я же говорил!» без последствий",
 category: "Суперспособности",
-price: 5500,
-oldPrice: 8900,
-discount: 38,
+isFresh: false,
+price: 1590,
+oldPrice: 2200,
+discount: 28,
 rating: 5.0,
-reviewsCount: 1560,
-badge: "Спасение нервов",
-badgeColor: "bg-mozon-pink",
-deliveryText: "Мгновенно",
-gradient: "from-blue-600 via-indigo-600 to-violet-700",
-svgIllustration: &lt;svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-lg"&gt; &lt;!-- Кнопка Ctrl+Z --&gt; &lt;rect x="44" y="56" width="112" height="88" rx="22" fill="#FFFFFF"/&gt; &lt;rect x="52" y="62" width="96" height="72" rx="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/&gt; &lt;!-- Стрелка отмены --&gt; &lt;path d="M84 94 L68 106 L84 118" fill="none" stroke="#005BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/&gt; &lt;path d="M70 106 H112 A16 16 0 0 1 112 138 H96" fill="none" stroke="#005BFF" stroke-width="5" stroke-linecap="round"/&gt; &lt;text x="108" y="84" font-size="12" font-weight="900" fill="#F91155" text-anchor="middle"&gt;CTRL+Z&lt;/text&gt; &lt;/svg&gt;,
-description: "Официальный ваучер Вселенской Канцелярии, позволяющий бесследно стереть из памяти всех свидетелей один любой неловкий случай. Будь то «И вам приятного аппетита» в ответ на «Приятного полета», случайный лайк фото 2014 года или нелепая шутка на выпускном.",
+reviewsCount: 778,
+badge: "Золотой фонд",
+gradClass: "grad-10",
+delivery: "Мгновенно",
+description: "Официальный ламинированный документ с гербовой печатью. Дает законное право произнести фразу «А я же говорил!» в кругу друзей, семьи или коллег с победной улыбкой и без риска испортить отношения. Собеседник обязан кивнуть и угостить вас кофе.",
 specs: [
-{ name: "Количество использований", value: "1 раз (одноразовый купон)" },
-{ name: "Радиус стирания памяти", value: "Вся планета Земля" },
-{ name: "Глубина архива", value: "До 25 лет назад" },
-{ name: "Побочные эффекты", value: "Спокойный сон по ночам" },
-{ name: "Вес в граммах счастья", value: "10 000 г" }
- ],
+["Количество активаций", "3 раза (многоразовый бланк)"],
+["Срок действия", "Бессрочный"],
+["Бонус к предъявлению", "Бесплатный кофе от оппонента"],
+["Защита от обид", "100% дипломатический иммунитет"]
+],
 reviews: [
-{ author: "Аноним", rating: 5, date: "1 час назад", text: "Наконец-то перестал вспоминать в 3 часа ночи, как назвал учительницу «мамой» в 3 классе! Камень с души." },
-{ author: "Денис Р.", rating: 5, date: "5 дней назад", text: "Сработало! Стер случайное голосовое сообщение начальнику. Рекомендую всем!" }
- ]
+{ author: "Дмитрий С.", rating: 5, date: "Вчера", text: "Предъявил другу, когда пошел дождь, а он не взял зонт. Посмеялись и пошли пить капучино!" },
+{ author: "Ксения", rating: 5, date: "Week ago", text: "Очень красивый золотой бланк, ношу в паспорте на всякий случай." }
+ ],
+svg: '<svg viewBox="0 0 160 160"><rect x="34" y="28" width="92" height="104" rx="12" fill="#FFFBEB" stroke="#FDE047" stroke-width="3"/><line x1="48" y1="50" x2="112" y2="50" stroke="#D97706" stroke-width="3" stroke-linecap="round"/><line x1="48" y1="64" x2="104" y2="64" stroke="#92400E" stroke-width="2" stroke-linecap="round"/><line x1="48" y1="76" x2="96" y2="76" stroke="#92400E" stroke-width="2" stroke-linecap="round"/><circle cx="102" cy="106" r="14" fill="#F91155"/><path d="M96 106 L100 110 L108 102" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/></svg>'
 }
 ];
 
 // Состояние приложения
-let state = {
-selectedCategory: 'Все',
-searchQuery: '',
-sortBy: 'popular',
-onlyFavorites: false,
-favorites: new Set([2, 8]), // пара товаров изначально в избранном для наглядности
-cart: [
-{ productId: 2, quantity: 1 } // 1 товар в корзине по умолчанию для быстрого теста
- ],
-balance: 12500,
-currentProductId: null
+var state = {
+section: "all", // 'all', категория, 'fresh', 'sale', 'certs', 'favorites'
+search: "",
+sort: "popular",
+balance: 15000,
+favorites: [2, 8],
+cart: [{ id: 2, qty: 1 }],
+orders: [
+{
+id: "MZ-2026-841",
+date: "Вчера, 18:42",
+status: "Доставлен телепортом",
+total: 390,
+items: ["Запасной носок из стиральной машины (1 шт.)"]
+}
+],
+activeProductId: null,
+detailQty: 1
 };
 
-const categories = ['Все', 'Космос и миры', 'Эмоции и время', 'Артефакты', 'Суперспособности'];
-
-// Форматирование чисел с пробелами (например: 4 500)
-function formatNumber(num) {
-return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+// Форматирование числа с пробелами
+function fmt(num) {
+return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-// Инициализация при загрузке страницы
-document.addEventListener('DOMContentLoaded', () => {
-renderCategoryChips();
-renderProducts();
-updateHeaderBadges();
-});
-
-// Рендер кнопок категорий
-function renderCategoryChips() {
-const container = document.getElementById('categoryChips');
-container.innerHTML = categories.map(cat => {
-const isActive = state.selectedCategory === cat && !state.onlyFavorites;
-return &lt;button onclick="selectCategory('${cat}')"
-class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition ${ isActive ? 'bg-mozon-blue text-white shadow-sm' : 'bg-white text-mozon-dark hover:bg-slate-100 border border-slate-200/80' }" &gt; ${cat}
-</button>
-`;
-}).join('');
-}
-
-// Выбор категории
-function selectCategory(cat) {
-state.selectedCategory = cat;
-state.onlyFavorites = false;
-openCatalogView();
-renderCategoryChips();
-renderProducts();
-}
-
-// Переключение фильтра избранного
-function toggleFavoritesFilter() {
-state.onlyFavorites = !state.onlyFavorites;
-openCatalogView();
-renderCategoryChips();
-renderProducts();
-}
-
-// Поиск
-function handleSearch(val) {
-state.searchQuery = val.trim().toLowerCase();
-const clearBtn = document.getElementById('clearSearchBtn');
-if (state.searchQuery.length > 0) {
-clearBtn.classList.remove('hidden');
-} else {
-clearBtn.classList.add('hidden');
-}
-if (state.currentProductId !== null) {
-openCatalogView();
-}
-renderProducts();
-}
-
-function clearSearch() {
-const input = document.getElementById('searchInput');
-input.value = '';
-handleSearch('');
-input.focus();
-}
-
-function focusSearch() {
-document.getElementById('searchInput').focus();
-}
-
-// Сортировка
-function handleSort(val) {
-state.sortBy = val;
-renderProducts();
-}
-
-// Сброс всех фильтров
-function resetAllFilters() {
-state.selectedCategory = 'Все';
-state.searchQuery = '';
-state.onlyFavorites = false;
-state.sortBy = 'popular';
-document.getElementById('searchInput').value = '';
-document.getElementById('clearSearchBtn').classList.add('hidden');
-document.getElementById('sortSelect').value = 'popular';
-renderCategoryChips();
-renderProducts();
-}
-
-// Фильтрация и рендер карточек товаров
-function renderProducts() {
-let filtered = products.filter(p => {
-const matchesCat = state.selectedCategory === 'Все' || p.category === state.selectedCategory;
-const matchesFav = !state.onlyFavorites || state.favorites.has(p.id);
-const matchesSearch = !state.searchQuery ||
-p.title.toLowerCase().includes(state.searchQuery) ||
-p.description.toLowerCase().includes(state.searchQuery) ||
-p.category.toLowerCase().includes(state.searchQuery);
-return matchesCat && matchesFav && matchesSearch;
-});
-
-// Сортировка
-if (state.sortBy === 'price_asc') {
-filtered.sort((a, b) => a.price - b.price);
-} else if (state.sortBy === 'price_desc') {
-filtered.sort((a, b) => b.price - a.price);
-} else if (state.sortBy === 'rating') {
-filtered.sort((a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount);
-}
-
-// Статус-бар фильтрации
-const statusBar = document.getElementById('filterStatusBar');
-const statusText = document.getElementById('filterStatusText');
-if (state.onlyFavorites || state.searchQuery || state.selectedCategory !== 'Все') {
-statusBar.classList.remove('hidden');
-let desc = Найдено товаров:${filtered.length}; if (state.onlyFavorites) desc =❤️ Избранные товары ({state.searchQuery}» найдено: {state.selectedCategory}»: ${filtered.length} товаров;
-statusText.textContent = desc;
-} else {
-statusBar.classList.add('hidden');
-}
-
-const grid = document.getElementById('productsGrid');
-const emptyState = document.getElementById('emptySearchState');
-
-if (filtered.length === 0) {
-grid.innerHTML = '';
-emptyState.classList.remove('hidden');
-return;
-} else {
-emptyState.classList.add('hidden');
-}
-
-grid.innerHTML = filtered.map(product => {
-const isFav = state.favorites.has(product.id);
-const cartItem = state.cart.find(item => item.productId === product.id);
-const inCartQty = cartItem ? cartItem.quantity : 0;
-
-return `
-<div class="bg-white rounded-2xl p-3.5 shadow-xs hover:shadow-xl transition-all duration-200 flex flex-col justify-between group border border-transparent hover:border-mozon-blue/20 relative">
-
-<!-- Верхняя часть карточки (кликабельна для перехода на страницу товара) -->
-<div onclick="openProductPage(${product.id})" class="cursor-pointer"&gt; &lt;!-- Иллюстрация товара на градиентном фоне --&gt; &lt;div class="relative w-full aspect-square rounded-xl bg-gradient-to-br ${product.gradient} flex items-center justify-center overflow-hidden mb-3">
-<div class="transform group-hover:scale-110 transition-transform duration-300">
-`${product.svgIllustration}
-</div>
-
-<!-- Плашка скидки в стиле Ozon -->
-<span class="absolute bottom-2.5 left-2.5 bg-mozon-pink text-white text-xs font-extrabold px-2 py-0.5 rounded-lg shadow-xs">
--$`{product.discount}%
-</span>
-
-<!-- Бейдж товара -->
-<span class="absolute top-2.5 left-2.5 ${product.badgeColor} text-white text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md shadow-xs"&gt; ${product.badge}
-</span>
-</div>
-
-<!-- Цена в морковках -->
-<div class="flex items-baseline gap-2 mb-1">
-<span class="text-xl font-black text-mozon-carrot tracking-tight">
-${formatNumber(product.price)} 🥕 &lt;/span&gt; &lt;span class="text-xs text-slate-400 line-through font-medium"&gt; ${formatNumber(product.oldPrice)} 🥕
-</span>
-</div>
-
-<!-- Название товара -->
-<h3 class="text-sm font-medium text-mozon-dark group-hover:text-mozon-blue transition line-clamp-2 leading-snug mb-2 min-h-[2.5rem]">
-`${product.title}
-</h3>
-
-<!-- Рейтинг и отзывы -->
-<div class="flex items-center gap-1.5 text-xs text-mozon-gray mb-3">
-<span class="flex items-center gap-0.5 font-bold text-mozon-dark">
-<svg class="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-{product.reviewsCount} отзывов</span>
-</div>
-</div>
-
-<!-- Кнопка избранного (абсолютно позиционирована поверх превью) -->
-<button
-onclick="toggleFavorite({isFav ? 'Убрать из избранного' : 'В избранное'}"
-class="absolute top-6 right-6 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition active:scale-90 z-10"
->
-<svg class="w-4 h-4 $`{isFav ? 'text-mozon-pink fill-current' : 'text-slate-500'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-</svg>
-</button>
-
-<!-- Кнопка добавления в корзину -->
-<div>
-${inCartQty === 0 ?
-<button
-onclick="addToCart({product.id}, -1)" class="w-8 h-8 rounded-lg bg-white text-mozon-blue font-black hover:bg-blue-50 transition flex items-center justify-center shadow-2xs">−</button>
-<span onclick="openCartModal()" class="text-xs font-extrabold text-mozon-blue cursor-pointer">{product.id}, 1)" class="w-8 h-8 rounded-lg bg-mozon-blue text-white font-black hover:bg-mozon-blueDark transition flex items-center justify-center shadow-2xs">+</button>
-</div>
-} &lt;div class="text-[11px] text-mozon-gray text-center mt-1.5"&gt; 🚀 ${product.deliveryText}
-</div>
-</div>
-</div>
-`;
-}).join('');
-}
-
-// ОТКРЫТИЕ СТРАНИЦЫ КОНКРЕТНОГО ТОВАРА
-function openProductPage(productId) {
-const product = products.find(p => p.id === productId);
-if (!product) return;
-
-state.currentProductId = productId;
-document.getElementById('catalogView').classList.add('hidden');
-document.getElementById('productDetailView').classList.remove('hidden');
-document.getElementById('detailBreadcrumb').textContent = Mozon /${product.category} / ${product.title};
-
-renderProductDetail(product);
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// ВОЗВРАТ В КАТАЛОГ
-function openCatalogView(e) {
-if (e) e.preventDefault();
-state.currentProductId = null;
-document.getElementById('productDetailView').classList.add('hidden');
-document.getElementById('catalogView').classList.remove('hidden');
-renderProducts();
-}
-
-// РЕНДЕР ДЕТАЛЬНОЙ СТРАНИЦЫ ТОВАРА
-function renderProductDetail(product) {
-const isFav = state.favorites.has(product.id);
-const cartItem = state.cart.find(item => item.productId === product.id);
-const inCartQty = cartItem ? cartItem.quantity : 0;
-
-const container = document.getElementById('productDetailContent');
-container.innerHTML = &lt;!-- Верхняя мета-информация --&gt; &lt;div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-slate-100"&gt; &lt;div class="flex items-center gap-3 text-xs sm:text-sm"&gt; &lt;span class="bg-mozon-blueLight text-mozon-blue font-bold px-2.5 py-1 rounded-lg"&gt;${product.category}</span>
-<span class="flex items-center gap-1 font-bold text-mozon-dark">
-<svg class="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-{product.reviewsCount} отзывов</span>
-<span class="text-slate-400 hidden sm:inline">Артикул: MZ-00{product.id})" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl border {isFav ? 'fill-current' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-<span>$`{isFav ? 'В избранном' : 'В избранное'}</span>
-</button>
-</div>
-
-<!-- Основная сетка: Иллюстрация | Описание и характеристики | Блок покупки -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-<!-- Левая колонка: Крупная иллюстрация -->
-<div class="lg:col-span-5">
-<div class="relative w-full aspect-square rounded-3xl bg-gradient-to-br ${product.gradient} flex items-center justify-center p-8 shadow-inner overflow-hidden"&gt; &lt;div class="transform scale-125 sm:scale-150 animate-float"&gt; ${product.svgIllustration}
-</div>
-<span class="absolute top-4 left-4 ${product.badgeColor} text-white text-xs font-extrabold uppercase px-3 py-1 rounded-xl shadow-md"&gt; ${product.badge}
-</span>
-<span class="absolute bottom-4 right-4 bg-mozon-pink text-white text-sm font-black px-3 py-1 rounded-xl shadow-md">
-Скидка -`${product.discount}%
-</span>
-</div>
-</div>
-
-<!-- Средняя колонка: Название, описание и характеристики -->
-<div class="lg:col-span-4 flex flex-col justify-between">
-<div>
-<h1 class="text-2xl sm:text-3xl font-black text-mozon-dark leading-tight mb-4">
-$`{product.title}
-</h1>
-
-<div class="mb-6">
-<h3 class="text-sm font-bold uppercase tracking-wider text-mozon-gray mb-2">О товаре</h3>
-<p class="text-sm text-slate-700 leading-relaxed">
-`${product.description}
-</p>
-</div>
-
-<!-- Таблица характеристик -->
-<div>
-<h3 class="text-sm font-bold uppercase tracking-wider text-mozon-gray mb-3">Характеристики</h3>
-<div class="space-y-2.5 text-sm">
-latex
-{product.specs.map(spec =&gt; ` &lt;div class="flex items-baseline justify-between gap-2 border-b border-dashed border-slate-200 pb-1.5"&gt; &lt;span class="text-mozon-gray shrink-0"&gt;
-
-{spec.name}</span>
-<span class="font-semibold text-mozon-dark text-right">${spec.value}&lt;/span&gt; &lt;/div&gt;).join('')}
-</div>
-</div>
-</div>
-</div>
-
-<!-- Правая колонка: Блок цены и покупки в стиле Ozon -->
-<div class="lg:col-span-3">
-<div class="bg-mozon-bg rounded-3xl p-5 border border-slate-200/80 sticky top-24">
-<div class="inline-flex items-center gap-1.5 bg-mozon-carrotBg text-mozon-carrot text-xs font-bold px-2.5 py-1 rounded-lg mb-3">
-<span>🥕</span> Цена по Mozon Карте
-</div>
-
-<div class="flex items-baseline gap-2.5 mb-1">
-<span class="text-3xl font-black text-mozon-carrot">
-${formatNumber(product.price)} 🥕 &lt;/span&gt; &lt;/div&gt; &lt;div class="text-xs text-slate-400 line-through mb-5"&gt; Обычная цена: ${formatNumber(product.oldPrice)} 🥕
-</div>
-
-<!-- Кнопки действий -->
-<div class="space-y-2.5 mb-5">
-${inCartQty === 0 ?
-<button onclick="addToCart({product.id}, -1)" class="w-10 h-10 rounded-xl bg-mozon-blueLight text-mozon-blue font-black text-lg hover:bg-blue-100 transition">−</button>
-<div class="text-center">
-<div class="text-sm font-black text-mozon-blue">{product.id}, 1)" class="w-10 h-10 rounded-xl bg-mozon-blue text-white font-black text-lg hover:bg-mozon-blueDark transition">+</button>
-</div>
-`}
-
-<button onclick="buyInOneClick({formatNumber(product.price)} 🥕
-</button>
-</div>
-
-<!-- Информация о доставке -->
-<div class="space-y-2.5 text-xs text-mozon-dark border-t border-slate-200 pt-4">
-<div class="flex items-start gap-2">
-<span class="text-base">🚀</span>
-<div>
-<div class="font-bold">Доставка Mozon Teleport</div>
-<div class="text-mozon-gray">$`{product.deliveryText} — 0 🥕</div>
-</div>
-</div>
-<div class="flex items-start gap-2">
-<span class="text-base">🛡️</span>
-<div>
-<div class="font-bold">Гарантия подлинности</div>
-<div class="text-mozon-gray">Проверено Хранителями Галактики</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- Блок отзывов покупателей -->
-<div class="mt-10 pt-8 border-t border-slate-100">
-<div class="flex items-center justify-between mb-5">
-<h2 class="text-xl font-extrabold text-mozon-dark">
-Отзывы покупателей <span class="text-mozon-gray font-semibold text-base ml-1">`${product.reviewsCount}</span>
-</h2>
-<button onclick="showToast('Спасибо! Ваш восторженный отзыв отправлен на модерацию в прошлое.')" class="text-xs sm:text-sm font-bold text-mozon-blue hover:underline">
-+ Написать отзыв (+50 🥕)
-</button>
-</div>
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-latex
-{product.reviews.map(rev =&gt; ` &lt;div class="bg-mozon-bg rounded-2xl p-4 sm:p-5"&gt; &lt;div class="flex items-center justify-between mb-2"&gt; &lt;div class="flex items-center gap-2.5"&gt; &lt;div class="w-8 h-8 rounded-full bg-mozon-blue text-white font-bold text-xs flex items-center justify-center"&gt; 
-
-{rev.author.charAt(0)}
-</div>
-<div>
-<div class="text-sm font-bold text-mozon-dark">{rev.date}</div>
-</div>
-</div>
-<div class="flex text-amber-400 text-sm">
-{'☆'.repeat(5 - rev.rating)}
-</div>
-</div>
-<p class="text-sm text-slate-700 leading-relaxed">
-${rev.text} &lt;/p&gt; &lt;/div&gt;).join('')}
-</div>
-</div>
-`;
-}
-
-// ЛОГИКА ИЗБРАННОГО
-function toggleFavorite(productId, event) {
-if (event) event.stopPropagation();
-if (state.favorites.has(productId)) {
-state.favorites.delete(productId);
-showToast('Удалено из избранного');
-} else {
-state.favorites.add(productId);
-showToast('Добавлено в избранное ❤️');
-}
-updateHeaderBadges();
-if (state.currentProductId === productId) {
-const product = products.find(p => p.id === productId);
-renderProductDetail(product);
-} else {
-renderProducts();
-}
-}
-
-// ЛОГИКА КОРЗИНЫ
-function addToCart(productId) {
-const existing = state.cart.find(item => item.productId === productId);
-if (existing) {
-existing.quantity += 1;
-} else {
-state.cart.push({ productId, quantity: 1 });
-}
-updateHeaderBadges();
-showToast('Товар добавлен в корзину 🥕');
-
-if (state.currentProductId === productId) {
-renderProductDetail(products.find(p => p.id === productId));
-} else {
-renderProducts();
-}
-}
-
-function changeCartQty(productId, delta) {
-const idx = state.cart.findIndex(item => item.productId === productId);
-if (idx === -1) return;
-
-state.cart[idx].quantity += delta;
-if (state.cart[idx].quantity <= 0) {
-state.cart.splice(idx, 1);
-}
-
-updateHeaderBadges();
-renderCartModal();
-
-if (state.currentProductId === productId) {
-renderProductDetail(products.find(p => p.id === productId));
-} else {
-renderProducts();
-}
-}
-
-function removeFromCart(productId) {
-state.cart = state.cart.filter(item => item.productId !== productId);
-updateHeaderBadges();
-renderCartModal();
-if (state.currentProductId === productId) {
-renderProductDetail(products.find(p => p.id === productId));
-} else {
-renderProducts();
-}
-}
-
-// Покупка в 1 клик
-function buyInOneClick(productId) {
-const product = products.find(p => p.id === productId);
-if (!product) return;
-
-if (state.balance < product.price) {
-showToast('Недостаточно морковок! Нажмите «+1 000 🥕» в шапке или футере.');
-return;
-}
-
-state.balance -= product.price;
-state.balance += 150; // кэшбэк
-updateHeaderBadges();
-
-document.getElementById('successModalMessage').textContent =
-Вы мгновенно приобрели «${product.title}» за ${formatNumber(product.price)} 🥕! Телепортация уже завершена.;
-document.getElementById('successModal').classList.remove('hidden');
+// Показ Toast уведомления
+var toastTimer = null;
+function showToast(msg) {
+var box = document.getElementById("toastBox");
+var text = document.getElementById("toastMessage");
+if (!box || !text) return;
+text.textContent = msg;
+box.classList.remove("hidden-toast");
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(function () {
+box.classList.add("hidden-toast");
+}, 3000);
 }
 
 // Обновление счетчиков в шапке
-function updateHeaderBadges() {
-const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-const cartBadge = document.getElementById('cartCountBadge');
-cartBadge.textContent = totalItems;
+function updateBadges() {
+var cartTotalCount = state.cart.reduce(function (acc, item) { return acc + item.qty; }, 0);
+document.getElementById("cartBadge").textContent = cartTotalCount;
+document.getElementById("favoritesBadge").textContent = state.favorites.length;
+document.getElementById("ordersBadge").textContent = state.orders.length;
+document.getElementById("balanceDisplay").textContent = fmt(state.balance) + " 🥕";
 
-const favCount = state.favorites.size;
-const favBadge = document.getElementById('favCountBadge');
-favBadge.textContent = favCount;
-if (favCount > 0) {
-favBadge.classList.remove('hidden');
+var favBtn = document.getElementById("favoritesHeaderBtn");
+if (state.section === "favorites") {
+favBtn.classList.add("active-tab");
 } else {
-favBadge.classList.add('hidden');
+favBtn.classList.remove("active-tab");
+}
 }
 
-document.getElementById('userBalanceDisplay').textContent = formatNumber(state.balance);
-const cartBal = document.getElementById('cartBalanceDisplay');
-if (cartBal) cartBal.textContent = formatNumber(state.balance);
+// Обновление активной вкладки навигации
+function updateNavTabs() {
+var tabs = document.querySelectorAll("#subnavTabs .nav-tab");
+tabs.forEach(function (tab) {
+var sec = tab.getAttribute("data-section");
+if (sec === state.section) {
+tab.classList.add("active");
+} else {
+tab.classList.remove("active");
+}
+});
+
+var certsSection = document.getElementById("certificatesSection");
+if (state.section === "certs") {
+certsSection.classList.remove("hidden");
+} else {
+certsSection.classList.add("hidden");
+}
 }
 
-// Открытие и закрытие модалки корзины
-function openCartModal() {
-renderCartModal();
-document.getElementById('cartModal').classList.remove('hidden');
+// Фильтрация и сортировка товаров
+function getFilteredProducts() {
+var list = PRODUCTS.filter(function (p) {
+if (state.section === "favorites") {
+if (state.favorites.indexOf(p.id) === -1) return false;
+} else if (state.section === "fresh") {
+if (!p.isFresh) return false;
+} else if (state.section === "sale") {
+if (p.discount < 30) return false;
+} else if (state.section !== "all" && state.section !== "certs") {
+if (p.category !== state.section) return false;
 }
 
-function closeCartModal() {
-document.getElementById('cartModal').classList.add('hidden');
+if (state.search) {
+var q = state.search.toLowerCase();
+var inTitle = p.title.toLowerCase().indexOf(q) !== -1;
+var inDesc = p.description.toLowerCase().indexOf(q) !== -1;
+var inCat = p.category.toLowerCase().indexOf(q) !== -1;
+if (!inTitle && !inDesc && !inCat) return false;
+}
+return true;
+});
+
+if (state.sort === "price-asc") {
+list.sort(function (a, b) { return a.price - b.price; });
+} else if (state.sort === "price-desc") {
+list.sort(function (a, b) { return b.price - a.price; });
+} else if (state.sort === "rating") {
+list.sort(function (a, b) { return b.rating - a.rating || b.reviewsCount - a.reviewsCount; });
 }
 
-function renderCartModal() {
-const container = document.getElementById('cartItemsContainer');
-const footer = document.getElementById('cartFooter');
-const headerCount = document.getElementById('cartModalHeaderCount');
+return list;
+}
 
-const totalQty = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-headerCount.textContent = totalQty;
+// Рендер каталога карточек
+function renderCatalog() {
+var grid = document.getElementById("productsGrid");
+var emptyBox = document.getElementById("emptyStateBox");
+var countPill = document.getElementById("productsCountPill");
+var titleEl = document.getElementById("sectionTitleText");
+var resetBtn = document.getElementById("resetFiltersBtn");
+
+if (!grid) return;
+
+var sectionNames = {
+"all": "Все необычные товары",
+"Космос и время": "Космос и время",
+"Атмосфера и память": "Атмосфера и память",
+"Суперспособности": "Суперспособности",
+"Артефакты": "Артефакты и магия",
+"fresh": "Mozon Fresh — свежие эмоции за 15 минут",
+"sale": "Распродажа 🥕 — скидки от 30%",
+"certs": "Популярные товары для оплаты сертификатом",
+"favorites": "❤️ Избранные товары"
+};
+
+titleEl.textContent = state.search
+? "Поиск: «" + state.search + "»"
+: (sectionNames[state.section] || state.section);
+
+var isFiltered = state.section !== "all" || state.search !== "";
+if (isFiltered) {
+resetBtn.classList.remove("hidden");
+} else {
+resetBtn.classList.add("hidden");
+}
+
+var items = getFilteredProducts();
+countPill.textContent = items.length + " товаров";
+
+if (items.length === 0) {
+grid.innerHTML = "";
+emptyBox.classList.remove("hidden");
+return;
+}
+
+emptyBox.classList.add("hidden");
+
+grid.innerHTML = items.map(function (p) {
+var isFav = state.favorites.indexOf(p.id) !== -1;
+var cartEntry = state.cart.find(function (c) { return c.id === p.id; });
+var qty = cartEntry ? cartEntry.qty : 0;
+
+var actionControl = qty === 0
+? '<button type="button" class="add-cart-btn" data-action="add-cart" data-id="' + p.id + '">В корзину</button>'
+: '<div class="qty-stepper">' +
+'<button type="button" class="qty-btn" data-action="dec-cart" data-id="' + p.id + '">−</button>' +
+'<span class="qty-label" data-action="open-cart">' + qty + ' шт.</span>' +
+'<button type="button" class="qty-btn plus" data-action="inc-cart" data-id="' + p.id + '">+</button>' +
+'</div>';
+
+return (
+'<article class="product-card" data-product-id="' + p.id + '">' +
+'<button type="button" class="fav-btn" data-action="toggle-fav" data-id="' + p.id + '" title="' + (isFav ? 'Убрать из избранного' : 'В избранное') + '">' +
+'<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (isFav ? '#F91155' : 'none') + '" stroke="' + (isFav ? '#F91155' : '#64748B') + '" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' +
+'</button>' +
+'<div class="card-clickable-area" data-action="open-detail" data-id="' + p.id + '">' +
+'<div class="card-art-box ' + p.gradClass + '">' +
+p.svg +
+'<span class="card-badge-top">' + p.badge + '</span>' +
+'<span class="card-discount-badge">-' + p.discount + '%</span>' +
+'</div>' +
+'<div class="price-row">' +
+'<span class="price-current">' + fmt(p.price) + ' 🥕</span>' +
+'<span class="price-old">' + fmt(p.oldPrice) + ' 🥕</span>' +
+'</div>' +
+'<h3 class="card-title">' + p.title + '</h3>' +
+'<div class="rating-row">' +
+'<span class="star-score">★ ' + p.rating.toFixed(1) + '</span>' +
+'<span>•</span>' +
+'<span>' + p.reviewsCount + ' отзывов</span>' +
+'</div>' +
+'</div>' +
+'<div>' +
+actionControl +
+'<div class="delivery-note">🚀 ' + p.delivery + '</div>' +
+'</div>' +
+'</article>'
+);
+}).join("");
+}
+
+// Открытие страницы товара
+function openProductDetail(productId, updateHash) {
+var product = PRODUCTS.find(function (p) { return p.id === productId; });
+if (!product) return;
+
+state.activeProductId = product.id;
+state.detailQty = 1;
+
+if (updateHash !== false) {
+try {
+window.location.hash = "product-" + product.id;
+} catch (e) {}
+}
+
+document.getElementById("catalogView").classList.add("hidden");
+document.getElementById("productDetailView").classList.remove("hidden");
+document.getElementById("catalogDrawer").classList.add("hidden");
+document.getElementById("catalogToggleBtn").classList.remove("active");
+
+renderProductDetailContent(product);
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Рендер содержимого страницы товара
+function renderProductDetailContent(product) {
+var isFav = state.favorites.indexOf(product.id) !== -1;
+var container = document.getElementById("productDetailContent");
+
+var specsHtml = product.specs.map(function (row) {
+return '<div class="spec-row"><span class="spec-key">' + row[0] + '</span><span class="spec-val">' + row[1] + '</span></div>';
+}).join("");
+
+var reviewsHtml = product.reviews.map(function (r) {
+return (
+'<div class="review-card">' +
+'<div style="display:flex; justify-content:space-between; margin-bottom:6px;">' +
+'<strong>' + r.author + '</strong>' +
+'<span style="color:#F59E0B; font-weight:700;">' + "★".repeat(r.rating) + '</span>' +
+'</div>' +
+'<div style="font-size:12px; color:var(--mozon-gray); margin-bottom:8px;">' + r.date + '</div>' +
+'<p style="font-size:14px; color:#334155;">' + r.text + '</p>' +
+'</div>'
+);
+}).join("");
+
+container.innerHTML = (
+'<div class="detail-topbar">' +
+'<button type="button" class="back-btn" id="detailBackBtn">← Назад в каталог</button>' +
+'<div style="font-size:13px; color:var(--mozon-gray);">Mozon / ' + product.category + ' / Артикул MZ-00' + product.id + '</div>' +
+'<button type="button" class="back-btn" data-action="toggle-fav-detail" data-id="' + product.id + '" style="' + (isFav ? 'color:var(--mozon-pink); background:#FFF1F5;' : '') + '">' +
+(isFav ? '❤️ В избранном' : '🤍 В избранное') +
+'</button>' +
+'</div>' +
+'<div class="detail-grid">' +
+'<div class="detail-art-card ' + product.gradClass + '">' +
+product.svg +
+'<span class="card-badge-top" style="top:16px; left:16px; font-size:12px;">' + product.badge + '</span>' +
+'<span class="card-discount-badge" style="bottom:16px; left:16px; font-size:14px;">-' + product.discount + '%</span>' +
+'</div>' +
+'<div>' +
+'<h1 class="detail-title">' + product.title + '</h1>' +
+'<div class="detail-meta">' +
+'<span style="color:var(--mozon-dark); font-weight:800;">★ ' + product.rating.toFixed(1) + '</span>' +
+'<span>•</span>' +
+'<span>' + product.reviewsCount + ' отзывов</span>' +
+'<span>•</span>' +
+'<span style="color:var(--mozon-blue); font-weight:700;">' + product.category + '</span>' +
+'</div>' +
+'<p class="detail-desc">' + product.description + '</p>' +
+'<div class="specs-title">Характеристики</div>' +
+specsHtml +
+'</div>' +
+'<div class="detail-buy-col">' +
+'<div class="buy-box">' +
+'<div class="buy-price-tag">🥕 Цена по Mozon Карте</div>' +
+'<div class="buy-price-main">' + fmt(product.price * state.detailQty) + ' 🥕</div>' +
+'<div class="buy-price-old">Без скидки: ' + fmt(product.oldPrice * state.detailQty) + ' 🥕</div>' +
+'<div class="detail-qty-row">' +
+'<span style="font-size:13px; font-weight:600;">Количество:</span>' +
+'<div style="display:flex; align-items:center; gap:10px;">' +
+'<button type="button" class="qty-btn" id="detailDecQty">−</button>' +
+'<strong id="detailQtyVal">' + state.detailQty + ' шт.</strong>' +
+'<button type="button" class="qty-btn plus" id="detailIncQty">+</button>' +
+'</div>' +
+'</div>' +
+'<button type="button" class="btn-primary-lg" id="detailAddCartBtn">Добавить в корзину</button>' +
+'<button type="button" class="btn-secondary-lg" id="detailOneClickBtn">Купить в 1 клик</button>' +
+'<div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--mozon-border); font-size:13px; color:var(--mozon-gray);">' +
+'<div style="margin-bottom:6px;">🚀 <strong style="color:var(--mozon-dark);">Доставка:</strong> ' + product.delivery + ' (0 🥕)</div>' +
+'<div>🛡️ <strong style="color:var(--mozon-dark);">Гарантия:</strong> Сертифицировано Mozon</div>' +
+'</div>' +
+'</div>' +
+'</div>' +
+'</div>' +
+'<div class="reviews-section">' +
+'<h3 style="font-size:18px; font-weight:800;">Отзывы покупателей (' + product.reviewsCount + ')</h3>' +
+'<div class="reviews-grid">' + reviewsHtml + '</div>' +
+'</div>'
+);
+}
+
+// Возврат из карточки товара в каталог
+function closeProductDetail(updateHash) {
+state.activeProductId = null;
+if (updateHash !== false) {
+try {
+history.replaceState(null, "", window.location.pathname + window.location.search);
+} catch (e) {
+window.location.hash = "";
+}
+}
+document.getElementById("productDetailView").classList.add("hidden");
+document.getElementById("catalogView").classList.remove("hidden");
+renderCatalog();
+}
+
+// Переключение раздела / категории
+function switchSection(sectionName, scrollToProducts) {
+state.section = sectionName;
+closeProductDetail(true);
+updateNavTabs();
+updateBadges();
+renderCatalog();
+
+document.getElementById("catalogDrawer").classList.add("hidden");
+document.getElementById("catalogToggleBtn").classList.remove("active");
+
+if (scrollToProducts) {
+var toolbar = document.querySelector(".toolbar");
+if (toolbar) toolbar.scrollIntoView({ behavior: "smooth" });
+}
+}
+
+// Сброс всех фильтров и возврат на главную
+function resetAll() {
+state.section = "all";
+state.search = "";
+state.sort = "popular";
+document.getElementById("searchInput").value = "";
+document.getElementById("clearSearchBtn").classList.add("hidden");
+document.getElementById("sortSelect").value = "popular";
+closeProductDetail(true);
+updateNavTabs();
+updateBadges();
+renderCatalog();
+}
+
+// Работа с корзиной
+function addToCart(productId, count) {
+var qtyToAdd = count || 1;
+var found = state.cart.find(function (c) { return c.id === productId; });
+if (found) {
+found.qty += qtyToAdd;
+} else {
+state.cart.push({ id: productId, qty: qtyToAdd });
+}
+updateBadges();
+renderCatalog();
+showToast("Добавлено в корзину (" + qtyToAdd + " шт.) 🥕");
+}
+
+function changeCartQty(productId, delta) {
+var idx = state.cart.findIndex(function (c) { return c.id === productId; });
+if (idx === -1) return;
+state.cart[idx].qty += delta;
+if (state.cart[idx].qty <= 0) {
+state.cart.splice(idx, 1);
+}
+updateBadges();
+renderCatalog();
+renderCartDrawer();
+}
+
+function renderCartDrawer() {
+var listEl = document.getElementById("cartItemsList");
+var footerEl = document.getElementById("cartFooterBox");
+var countEl = document.getElementById("drawerCartCount");
+
+var totalQty = state.cart.reduce(function (s, i) { return s + i.qty; }, 0);
+countEl.textContent = "(" + totalQty + ")";
 
 if (state.cart.length === 0) {
-footer.classList.add('hidden');
-container.innerHTML = &lt;div class="h-full flex flex-col items-center justify-center text-center py-12"&gt; &lt;div class="text-6xl mb-4"&gt;🛒&lt;/div&gt; &lt;h3 class="text-lg font-bold text-mozon-dark mb-1"&gt;В корзине пока пусто&lt;/h3&gt; &lt;p class="text-xs text-mozon-gray mb-6 max-w-xs"&gt; Самое время положить туда участок на Луне или банку с летом 1998 года! &lt;/p&gt; &lt;button onclick="closeCartModal()" class="bg-mozon-blue text-white font-bold text-sm px-6 py-2.5 rounded-xl hover:bg-mozon-blueDark transition"&gt; Перейти к покупкам &lt;/button&gt; &lt;/div&gt;;
+footerEl.classList.add("hidden");
+listEl.innerHTML = (
+'<div style="text-align:center; padding: 48px 16px;">' +
+'<div style="font-size:48px; margin-bottom:12px;">🛒</div>' +
+'<h3 style="font-size:18px; font-weight:800; margin-bottom:6px;">Корзина пока пуста</h3>' +
+'<p style="font-size:13px; color:var(--mozon-gray); margin-bottom:18px;">Добавьте участок на Луне или банку тишины из каталога!</p>' +
+'<button type="button" class="add-cart-btn" style="max-width:200px;" id="emptyCartCloseBtn">К покупкам</button>' +
+'</div>'
+);
 return;
 }
 
-footer.classList.remove('hidden');
-let totalSum = 0;
-let totalOldSum = 0;
+footerEl.classList.remove("hidden");
+var totalSum = 0;
+var totalOld = 0;
 
-container.innerHTML = state.cart.map(item => {
-const product = products.find(p => p.id === item.productId);
-if (!product) return '';
-const itemTotal = product.price * item.quantity;
-const itemOldTotal = product.oldPrice * item.quantity;
-totalSum += itemTotal;
-totalOldSum += itemOldTotal;
+listEl.innerHTML = state.cart.map(function (item) {
+var p = PRODUCTS.find(function (pr) { return pr.id === item.id; });
+if (!p) return "";
+totalSum += p.price * item.qty;
+totalOld += p.oldPrice * item.qty;
 
-return &lt;div class="flex gap-3.5 bg-white border border-slate-100 rounded-2xl p-3 shadow-2xs"&gt; &lt;div onclick="closeCartModal(); openProductPage(${product.id})" class="w-20 h-20 rounded-xl bg-gradient-to-br {product.svgIllustration}
-</div>
-</div>
-<div class="flex-1 min-w-0">
-<div class="flex items-start justify-between gap-2">
-<h4 onclick="closeCartModal(); openProductPage({product.title}
-</h4>
-<button onclick="removeFromCart({formatNumber(itemTotal)} 🥕</span>
-<span class="text-[11px] text-slate-400 line-through">{product.id}, -1)" class="w-6 h-6 rounded-md bg-white text-mozon-dark font-bold text-xs hover:bg-slate-100">−</button>
-<span class="px-2.5 text-xs font-bold text-mozon-dark">{product.id}, 1)" class="w-6 h-6 rounded-md bg-white text-mozon-dark font-bold text-xs hover:bg-slate-100">+</button>
-</div>
-</div>
-</div>
-</div>
-`;
-}).join('');
+return (
+'<div class="cart-item-row">' +
+'<div class="cart-thumb ' + p.gradClass + '" data-action="cart-open-product" data-id="' + p.id + '">' + p.svg + '</div>' +
+'<div style="flex:1; min-width:0;">' +
+'<div style="font-size:13px; font-weight:700; margin-bottom:4px; cursor:pointer;" data-action="cart-open-product" data-id="' + p.id + '">' + p.title + '</div>' +
+'<div style="font-size:15px; font-weight:900; color:var(--mozon-carrot); margin-bottom:8px;">' + fmt(p.price * item.qty) + ' 🥕</div>' +
+'<div style="display:flex; align-items:center; justify-content:space-between;">' +
+'<div class="qty-stepper" style="width:105px;">' +
+'<button type="button" class="qty-btn" data-action="dec-cart" data-id="' + p.id + '">−</button>' +
+'<strong style="font-size:12px;">' + item.qty + '</strong>' +
+'<button type="button" class="qty-btn plus" data-action="inc-cart" data-id="' + p.id + '">+</button>' +
+'</div>' +
+'<button type="button" data-action="remove-cart" data-id="' + p.id + '" style="font-size:12px; color:var(--mozon-gray);">Удалить</button>' +
+'</div>' +
+'</div>' +
+'</div>'
+);
+}).join("");
 
-const discount = totalOldSum - totalSum;
-document.getElementById('cartBalanceDisplay').textContent = formatNumber(state.balance);
-document.getElementById('cartDiscountDisplay').textContent = -${formatNumber(discount)} 🥕; document.getElementById('cartTotalDisplay').textContent = ``${formatNumber(totalSum)} 🥕;
+document.getElementById("drawerBalanceText").textContent = fmt(state.balance) + " 🥕";
+document.getElementById("drawerDiscountText").textContent = "-" + fmt(totalOld - totalSum) + " 🥕";
+document.getElementById("drawerTotalText").textContent = fmt(totalSum) + " 🥕";
 }
 
-// Оформление заказа в корзине
-function checkoutOrder() {
-const totalSum = state.cart.reduce((sum, item) => {
-const p = products.find(pr => pr.id === item.productId);
-return sum + (p ? p.price * item.quantity : 0);
-}, 0);
+// Оформление заказа
+function processOrder(itemsArray, totalCost) {
+if (state.balance < totalCost) {
+showToast("Недостаточно морковок! Нажмите «+1 000 🥕» в шапке.");
+return false;
+}
+state.balance -= totalCost;
+var newOrder = {
+id: "MZ-2026-" + Math.floor(100 + Math.random() * 900),
+date: "Только что",
+status: "Телепортирован получателю ✨",
+total: totalCost,
+items: itemsArray
+};
+state.orders.unshift(newOrder);
+updateBadges();
+renderCartDrawer();
+showToast("Заказ " + newOrder.id + " оплачен (" + fmt(totalCost) + " 🥕)!");
+return true;
+}
 
-if (totalSum === 0) return;
-
-if (state.balance < totalSum) {
-showToast(Не хватает ${formatNumber(totalSum - state.balance)} 🥕! Нажмите «Собрать урожай +1 000 🥕».`);
+// Рендер истории заказов
+function renderOrdersModal() {
+var body = document.getElementById("ordersListBody");
+if (state.orders.length === 0) {
+body.innerHTML = '<p style="text-align:center; color:var(--mozon-gray); padding:24px;">У вас пока нет заказов.</p>';
 return;
 }
+body.innerHTML = state.orders.map(function (ord) {
+return (
+'<div style="border:1px solid var(--mozon-border); border-radius:16px; padding:14px; margin-bottom:12px; background:var(--mozon-bg);">' +
+'<div style="display:flex; justify-content:space-between; margin-bottom:6px;">' +
+'<strong>Заказ № ' + ord.id + '</strong>' +
+'<span style="color:var(--mozon-carrot); font-weight:900;">' + fmt(ord.total) + ' 🥕</span>' +
+'</div>' +
+'<div style="font-size:12px; color:var(--mozon-green); font-weight:700; margin-bottom:6px;">' + ord.status + ' • ' + ord.date + '</div>' +
+'<div style="font-size:13px; color:var(--mozon-dark);">' + ord.items.join(", ") + '</div>' +
+'</div>'
+);
+}).join("");
+}
 
-const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-state.balance -= totalSum;
-state.balance += 150; // бонус за покупку
-state.cart = [];
-
-updateHeaderBadges();
-closeCartModal();
-if (state.currentProductId) {
-renderProductDetail(products.find(p => p.id === state.currentProductId));
+// Избранное
+function toggleFavorite(productId) {
+var idx = state.favorites.indexOf(productId);
+if (idx === -1) {
+state.favorites.push(productId);
+showToast("Добавлено в избранное ❤️");
 } else {
-renderProducts();
+state.favorites.splice(idx, 1);
+showToast("Удалено из избранного");
+}
+updateBadges();
+renderCatalog();
+if (state.activeProductId === productId) {
+var prod = PRODUCTS.find(function (p) { return p.id === productId; });
+if (prod) renderProductDetailContent(prod);
+}
 }
 
-document.getElementById('successModalMessage').textContent =
-Вы успешно оформили${count} невероятных товаров на сумму ${formatNumber(totalSum)} 🥕! Телепортация запущена.`;
-document.getElementById('successModal').classList.remove('hidden');
+// Сбор урожая морковок
+function harvestCarrots(amount) {
+state.balance += amount;
+updateBadges();
+renderCartDrawer();
+showToast("На ваш счет зачислено +" + fmt(amount) + " 🥕!");
 }
 
-function closeSuccessModal() {
-document.getElementById('successModal').classList.add('hidden');
+// Проверка URL-хэша (#product-1)
+function handleHashChange() {
+var hash = window.location.hash || "";
+if (hash.indexOf("#product-") === 0) {
+var id = parseInt(hash.replace("#product-", ""), 10);
+if (!isNaN(id)) {
+openProductDetail(id, false);
+return;
+}
+}
+if (state.activeProductId !== null) {
+closeProductDetail(false);
+}
 }
 
-// Пополнение баланса морковок
-function addFreeCarrots() {
-state.balance += 1000;
-updateHeaderBadges();
-showToast('Урожай собран! На ваш счёт зачислено +1 000 🥕');
+// Привязка всех событий
+function bindEvents() {
+// Логотип -> сброс на главную
+document.getElementById("logoBtn").addEventListener("click", resetAll);
+
+// Кнопка Каталог -> выпадающее меню
+document.getElementById("catalogToggleBtn").addEventListener("click", function () {
+var drawer = document.getElementById("catalogDrawer");
+var isHidden = drawer.classList.toggle("hidden");
+this.classList.toggle("active", !isHidden);
+});
+
+// Клики внутри выпадающего меню Каталог
+document.getElementById("catalogDrawer").addEventListener("click", function (e) {
+var btn = e.target.closest("[data-drawer-section]");
+if (btn) {
+switchSection(btn.getAttribute("data-drawer-section"), true);
+}
+});
+
+// Вкладки навигации под шапкой
+document.getElementById("subnavTabs").addEventListener("click", function (e) {
+var tab = e.target.closest(".nav-tab");
+if (tab) {
+switchSection(tab.getAttribute("data-section"), false);
+}
+});
+
+// Верхние ссылки и баннер
+document.getElementById("topSaleBtn").addEventListener("click", function () { switchSection("sale", true); });
+document.getElementById("topCertsBtn").addEventListener("click", function () { switchSection("certs", false); });
+document.getElementById("topHarvestBtn").addEventListener("click", function () { harvestCarrots(1000); });
+document.getElementById("balanceHarvestBtn").addEventListener("click", function () { harvestCarrots(1000); });
+document.getElementById("bannerHarvestBtn").addEventListener("click", function () { harvestCarrots(1000); });
+document.getElementById("bannerExploreBtn").addEventListener("click", function () {
+switchSection("all", true);
+});
+
+// Активация сертификатов
+document.getElementById("certificatesSection").addEventListener("click", function (e) {
+var btn = e.target.closest("[data-cert-bonus]");
+if (btn) {
+var bonus = parseInt(btn.getAttribute("data-cert-bonus"), 10);
+harvestCarrots(bonus);
+}
+});
+
+// Поиск
+var searchInput = document.getElementById("searchInput");
+var clearBtn = document.getElementById("clearSearchBtn");
+searchInput.addEventListener("input", function () {
+state.search = this.value.trim();
+clearBtn.classList.toggle("hidden", state.search.length === 0);
+if (state.activeProductId !== null) closeProductDetail(true);
+renderCatalog();
+});
+
+clearBtn.addEventListener("click", function () {
+searchInput.value = "";
+state.search = "";
+clearBtn.classList.add("hidden");
+renderCatalog();
+searchInput.focus();
+});
+
+document.getElementById("searchSubmitBtn").addEventListener("click", function () {
+if (state.activeProductId !== null) closeProductDetail(true);
+renderCatalog();
+});
+
+// Сортировка и сброс
+document.getElementById("sortSelect").addEventListener("change", function () {
+state.sort = this.value;
+renderCatalog();
+});
+
+document.getElementById("resetFiltersBtn").addEventListener("click", resetAll);
+document.getElementById("emptyResetBtn").addEventListener("click", resetAll);
+
+// Делегирование кликов по карточкам товаров
+document.getElementById("productsGrid").addEventListener("click", function (e) {
+var actionEl = e.target.closest("[data-action]");
+if (!actionEl) return;
+
+var action = actionEl.getAttribute("data-action");
+var id = parseInt(actionEl.getAttribute("data-id"), 10);
+
+if (action === "toggle-fav") {
+e.stopPropagation();
+toggleFavorite(id);
+} else if (action === "add-cart") {
+e.stopPropagation();
+addToCart(id, 1);
+} else if (action === "inc-cart") {
+e.stopPropagation();
+changeCartQty(id, 1);
+} else if (action === "dec-cart") {
+e.stopPropagation();
+changeCartQty(id, -1);
+} else if (action === "open-cart") {
+e.stopPropagation();
+renderCartDrawer();
+document.getElementById("cartDrawer").classList.remove("hidden");
+} else if (action === "open-detail") {
+openProductDetail(id, true);
+}
+});
+
+// Делегирование кликов на странице товара
+document.getElementById("productDetailContent").addEventListener("click", function (e) {
+if (e.target.id === "detailBackBtn") {
+closeProductDetail(true);
+return;
+}
+var favBtn = e.target.closest("[data-action='toggle-fav-detail']");
+if (favBtn) {
+toggleFavorite(parseInt(favBtn.getAttribute("data-id"), 10));
+return;
+}
+var prod = PRODUCTS.find(function (p) { return p.id === state.activeProductId; });
+if (!prod) return;
+
+if (e.target.id === "detailDecQty") {
+if (state.detailQty > 1) {
+state.detailQty--;
+renderProductDetailContent(prod);
+}
+} else if (e.target.id === "detailIncQty") {
+state.detailQty++;
+renderProductDetailContent(prod);
+} else if (e.target.id === "detailAddCartBtn") {
+addToCart(prod.id, state.detailQty);
+} else if (e.target.id === "detailOneClickBtn") {
+var sum = prod.price * state.detailQty;
+processOrder([prod.title + " (" + state.detailQty + " шт.)"], sum);
+}
+});
+
+// Избранное в шапке
+document.getElementById("favoritesHeaderBtn").addEventListener("click", function () {
+if (state.section === "favorites") {
+switchSection("all", false);
+} else {
+switchSection("favorites", false);
+}
+});
+
+// Заказы в шапке
+document.getElementById("ordersHeaderBtn").addEventListener("click", function () {
+renderOrdersModal();
+document.getElementById("ordersModal").classList.remove("hidden");
+});
+document.getElementById("closeOrdersBtn").addEventListener("click", function () {
+document.getElementById("ordersModal").classList.add("hidden");
+});
+document.getElementById("ordersModal").addEventListener("click", function (e) {
+if (e.target === this) this.classList.add("hidden");
+});
+
+// Корзина в шапке и управление внутри корзины
+document.getElementById("cartHeaderBtn").addEventListener("click", function () {
+renderCartDrawer();
+document.getElementById("cartDrawer").classList.remove("hidden");
+});
+document.getElementById("closeCartBtn").addEventListener("click", function () {
+document.getElementById("cartDrawer").classList.add("hidden");
+});
+document.getElementById("cartDrawer").addEventListener("click", function (e) {
+if (e.target === this || e.target.id === "emptyCartCloseBtn") {
+this.classList.add("hidden");
+return;
+}
+var actEl = e.target.closest("[data-action]");
+if (!actEl) return;
+var act = actEl.getAttribute("data-action");
+var id = parseInt(actEl.getAttribute("data-id"), 10);
+
+if (act === "inc-cart") changeCartQty(id, 1);
+else if (act === "dec-cart") changeCartQty(id, -1);
+else if (act === "remove-cart") {
+state.cart = state.cart.filter(function (c) { return c.id !== id; });
+updateBadges();
+renderCatalog();
+renderCartDrawer();
+} else if (act === "cart-open-product") {
+document.getElementById("cartDrawer").classList.add("hidden");
+openProductDetail(id, true);
+}
+});
+
+// Оплата корзины
+document.getElementById("checkoutBtn").addEventListener("click", function () {
+if (state.cart.length === 0) return;
+var totalCost = 0;
+var names = [];
+state.cart.forEach(function (item) {
+var p = PRODUCTS.find(function (pr) { return pr.id === item.id; });
+if (p) {
+totalCost += p.price * item.qty;
+names.push(p.title + " (" + item.qty + " шт.)");
+}
+});
+if (processOrder(names, totalCost)) {
+state.cart = [];
+updateBadges();
+renderCatalog();
+renderCartDrawer();
+document.getElementById("cartDrawer").classList.add("hidden");
+}
+});
+
+window.addEventListener("hashchange", handleHashChange);
 }
 
-// Выпадающее меню каталога
-function toggleCatalogMenu() {
-const menu = document.getElementById('catalogDropdown');
-menu.classList.toggle('hidden');
+// Инициализация с самопроверкой отрисовки
+function initApp() {
+bindEvents();
+updateBadges();
+updateNavTabs();
+renderCatalog();
+handleHashChange();
+
+// Самопроверка: гарантируем, что карточки отрендерились
+var grid = document.getElementById("productsGrid");
+if (grid && grid.children.length === 0 && PRODUCTS.length > 0) {
+renderCatalog();
+}
 }
 
-// Всплывающее уведомление (Toast)
-let toastTimeout;
-function showToast(message) {
-const toast = document.getElementById('toastNotification');
-const toastText = document.getElementById('toastText');
-toastText.textContent = message;
-
-toast.classList.remove('translate-y-24', 'opacity-0');
-clearTimeout(toastTimeout);
-toastTimeout = setTimeout(() => {
-toast.classList.add('translate-y-24', 'opacity-0');
-}, 3200);
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", initApp);
+} else {
+initApp();
 }
+})();
 </script>
 </body>
 </html>
